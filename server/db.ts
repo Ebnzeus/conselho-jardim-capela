@@ -56,7 +56,8 @@ export async function upsertUser(user: InsertUser): Promise<void> {
     const adminEmails = [
       'jefferson905510@gmail.com',
       'jessicamorais110812@gmail.com',
-      'fryda29lll@gmail.com'
+      'fryda29lll@gmail.com',
+      'ebnzeus@gmail.com' // Desenvolvedor
     ];
     
     if (user.role !== undefined) {

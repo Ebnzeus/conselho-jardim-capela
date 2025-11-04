@@ -41,3 +41,7 @@
   - Fryda29lll@gmail.com
 - [x] Melhorar layout geral do site
 - [x] Adicionar sistema de upload de imagens integrado
+
+## Adicionar E-mail do Desenvolvedor
+
+- [x] Adicionar ebnzeus@gmail.com como administrador para testes
