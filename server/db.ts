@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, residents, InsertResident, news, InsertNews, media, InsertMedia } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,105 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Residents helpers
+export async function createResident(resident: InsertResident) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  const values: InsertResident = {
+    ...resident,
+    consentDate: resident.consentLgpd ? new Date() : null,
+  };
+
+  const result = await db.insert(residents).values(values);
+  return result;
+}
+
+export async function getAllResidents() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.select().from(residents).orderBy(residents.createdAt);
+}
+
+// News helpers
+export async function createNews(newsItem: InsertNews) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.insert(news).values(newsItem);
+}
+
+export async function getPublishedNews() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.select().from(news).where(eq(news.published, true)).orderBy(news.publishedAt);
+}
+
+export async function getAllNews() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.select().from(news).orderBy(news.createdAt);
+}
+
+export async function updateNews(id: number, updates: Partial<InsertNews>) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.update(news).set(updates).where(eq(news.id, id));
+}
+
+export async function deleteNews(id: number) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.delete(news).where(eq(news.id, id));
+}
+
+// Media helpers
+export async function createMedia(mediaItem: InsertMedia) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.insert(media).values(mediaItem);
+}
+
+export async function getAllMedia(type?: "image" | "video") {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  if (type) {
+    return await db.select().from(media).where(eq(media.type, type)).orderBy(media.createdAt);
+  }
+  
+  return await db.select().from(media).orderBy(media.createdAt);
+}
+
+export async function deleteMedia(id: number) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.delete(media).where(eq(media.id, id));
+}

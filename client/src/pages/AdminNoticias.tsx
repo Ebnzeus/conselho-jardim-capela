@@ -1,0 +1,280 @@
+import { useAuth } from "@/_core/hooks/useAuth";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { getLoginUrl } from "@/const";
+import { ArrowLeft, Plus, Edit, Trash2 } from "lucide-react";
+import { Link } from "wouter";
+import { useEffect, useState } from "react";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
+
+export default function AdminNoticias() {
+  const { user, loading, isAuthenticated } = useAuth();
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingNews, setEditingNews] = useState<any>(null);
+  const [formData, setFormData] = useState({
+    title: "",
+    summary: "",
+    content: "",
+    coverImage: "",
+    published: false,
+  });
+
+  const { data: newsList, refetch } = trpc.news.listAll.useQuery(undefined, {
+    enabled: isAuthenticated,
+  });
+
+  const createNews = trpc.news.create.useMutation({
+    onSuccess: () => {
+      toast.success("Notícia criada com sucesso!");
+      refetch();
+      setDialogOpen(false);
+      resetForm();
+    },
+    onError: (error: any) => {
+      toast.error("Erro ao criar notícia", { description: error.message });
+    },
+  });
+
+  const updateNews = trpc.news.update.useMutation({
+    onSuccess: () => {
+      toast.success("Notícia atualizada com sucesso!");
+      refetch();
+      setDialogOpen(false);
+      resetForm();
+    },
+    onError: (error: any) => {
+      toast.error("Erro ao atualizar notícia", { description: error.message });
+    },
+  });
+
+  const deleteNews = trpc.news.delete.useMutation({
+    onSuccess: () => {
+      toast.success("Notícia excluída com sucesso!");
+      refetch();
+    },
+    onError: (error: any) => {
+      toast.error("Erro ao excluir notícia", { description: error.message });
+    },
+  });
+
+  useEffect(() => {
+    if (!loading && !isAuthenticated) {
+      window.location.href = getLoginUrl();
+    }
+  }, [loading, isAuthenticated]);
+
+  const resetForm = () => {
+    setFormData({
+      title: "",
+      summary: "",
+      content: "",
+      coverImage: "",
+      published: false,
+    });
+    setEditingNews(null);
+  };
+
+  const handleEdit = (news: any) => {
+    setEditingNews(news);
+    setFormData({
+      title: news.title,
+      summary: news.summary || "",
+      content: news.content,
+      coverImage: news.coverImage || "",
+      published: news.published,
+    });
+    setDialogOpen(true);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (editingNews) {
+      updateNews.mutate({ id: editingNews.id, ...formData });
+    } else {
+      createNews.mutate(formData);
+    }
+  };
+
+  const handleDelete = (id: number) => {
+    if (confirm("Tem certeza que deseja excluir esta notícia?")) {
+      deleteNews.mutate({ id });
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Carregando...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return null;
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-12">
+      <div className="container">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <Link href="/admin">
+                <Button variant="ghost" size="sm" className="mb-2">
+                  <ArrowLeft className="h-4 w-4 mr-2" />
+                  Voltar ao Painel
+                </Button>
+              </Link>
+              <h1 className="text-4xl font-bold text-foreground">Gerenciar Notícias</h1>
+            </div>
+            <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+              <DialogTrigger asChild>
+                <Button onClick={resetForm}>
+                  <Plus className="h-4 w-4 mr-2" />
+                  Nova Notícia
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle>
+                    {editingNews ? "Editar Notícia" : "Nova Notícia"}
+                  </DialogTitle>
+                  <DialogDescription>
+                    Preencha os dados da notícia abaixo
+                  </DialogDescription>
+                </DialogHeader>
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="title">Título *</Label>
+                    <Input
+                      id="title"
+                      value={formData.title}
+                      onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="summary">Resumo</Label>
+                    <Textarea
+                      id="summary"
+                      rows={2}
+                      value={formData.summary}
+                      onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="content">Conteúdo *</Label>
+                    <Textarea
+                      id="content"
+                      rows={8}
+                      value={formData.content}
+                      onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="coverImage">URL da Imagem de Capa</Label>
+                    <Input
+                      id="coverImage"
+                      type="url"
+                      value={formData.coverImage}
+                      onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
+                    />
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Checkbox
+                      id="published"
+                      checked={formData.published}
+                      onCheckedChange={(checked) =>
+                        setFormData({ ...formData, published: checked as boolean })
+                      }
+                    />
+                    <Label htmlFor="published">Publicar imediatamente</Label>
+                  </div>
+                  <div className="flex gap-2 justify-end">
+                    <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
+                      Cancelar
+                    </Button>
+                    <Button type="submit" disabled={createNews.isPending || updateNews.isPending}>
+                      {editingNews ? "Atualizar" : "Criar"}
+                    </Button>
+                  </div>
+                </form>
+              </DialogContent>
+            </Dialog>
+          </div>
+
+          <div className="space-y-4">
+            {!newsList || newsList.length === 0 ? (
+              <Card>
+                <CardContent className="py-12 text-center">
+                  <p className="text-muted-foreground">
+                    Nenhuma notícia cadastrada. Clique em "Nova Notícia" para começar.
+                  </p>
+                </CardContent>
+              </Card>
+            ) : (
+              newsList.map((news: any) => (
+                <Card key={news.id}>
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-2">
+                          <CardTitle>{news.title}</CardTitle>
+                          {news.published ? (
+                            <span className="px-2 py-1 text-xs bg-green-100 text-green-800 rounded">
+                              Publicada
+                            </span>
+                          ) : (
+                            <span className="px-2 py-1 text-xs bg-gray-100 text-gray-800 rounded">
+                              Rascunho
+                            </span>
+                          )}
+                        </div>
+                        <CardDescription>
+                          {news.summary || "Sem resumo"}
+                        </CardDescription>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          onClick={() => handleEdit(news)}
+                        >
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          onClick={() => handleDelete(news.id)}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </CardHeader>
+                </Card>
+              ))
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

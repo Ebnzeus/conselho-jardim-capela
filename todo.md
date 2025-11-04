@@ -1,0 +1,21 @@
+# TODO - Conselho Gestor Jardim Capela
+
+## Funcionalidades Planejadas
+
+- [x] Design e identidade visual do site (cores, tipografia, layout)
+- [x] Página inicial com apresentação do Conselho
+- [x] Sistema de navegação (header e footer)
+- [x] Seção de notícias/ações do Conselho
+- [x] Sistema de cadastro de moradores conforme LGPD
+- [x] Termo de consentimento LGPD
+- [x] Painel administrativo para gestores
+- [x] Sistema de publicação de notícias pelos gestores
+- [x] Galeria de fotos
+- [x] Galeria de vídeos
+- [x] Links para redes sociais (Facebook)
+- [x] Links para comunidades WhatsApp
+- [x] Sistema de autenticação para gestores
+- [x] Controle de permissões (admin/gestor)
+- [x] Página "Sobre o Conselho"
+- [x] Página de contato
+- [x] Design responsivo (mobile/tablet/desktop)

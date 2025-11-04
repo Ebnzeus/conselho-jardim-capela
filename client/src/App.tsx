@@ -4,17 +4,43 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 import Home from "./pages/Home";
+import Noticias from "./pages/Noticias";
+import Galeria from "./pages/Galeria";
+import Sobre from "./pages/Sobre";
+import Contato from "./pages/Contato";
+import Cadastro from "./pages/Cadastro";
+import Admin from "./pages/Admin";
+import AdminNoticias from "./pages/AdminNoticias";
+import AdminGaleria from "./pages/AdminGaleria";
+import AdminMoradores from "./pages/AdminMoradores";
+import AdminConfiguracoes from "./pages/AdminConfiguracoes";
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
-    <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
+    <div className="flex flex-col min-h-screen">
+      <Header />
+      <main className="flex-1">
+        <Switch>
+          <Route path={"/"} component={Home} />
+          <Route path="/noticias" component={Noticias} />
+          <Route path="/galeria" component={Galeria} />
+          <Route path="/sobre" component={Sobre} />
+          <Route path="/contato" component={Contato} />
+          <Route path="/cadastro" component={Cadastro} />
+          <Route path="/admin" component={Admin} />
+          <Route path="/admin/noticias" component={AdminNoticias} />
+          <Route path="/admin/galeria" component={AdminGaleria} />
+          <Route path="/admin/moradores" component={AdminMoradores} />
+          <Route path="/admin/configuracoes" component={AdminConfiguracoes} />
+          <Route path={"/404"} component={NotFound} />
+          <Route component={NotFound} />
+        </Switch>
+      </main>
+      <Footer />
+    </div>
   );
 }
 
