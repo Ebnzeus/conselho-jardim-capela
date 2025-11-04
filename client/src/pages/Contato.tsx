@@ -31,12 +31,12 @@ export default function Contato() {
     {
       icon: Mail,
       title: "E-mail",
-      content: "contato@conselhojardimcapela.org.br",
+      content: "jardimcapelaconselhogestor@gmail.com",
     },
     {
       icon: Phone,
-      title: "Telefone",
-      content: "(11) 0000-0000",
+      title: "Conselheiros",
+      content: "Jefferson: (11) 94857-2309 | Jessica: (11) 96630-6571 | Solange: (11) 95120-3100",
     },
   ];
 
@@ -75,12 +75,12 @@ export default function Contato() {
                 <CardContent>
                   <div className="flex gap-3">
                     <Button variant="outline" size="icon" asChild>
-                      <a href="#" target="_blank" rel="noopener noreferrer">
+                      <a href="https://www.facebook.com/profile.php?id=61583242474167" target="_blank" rel="noopener noreferrer">
                         <Facebook className="h-5 w-5" />
                       </a>
                     </Button>
                     <Button variant="outline" size="icon" asChild>
-                      <a href="#" target="_blank" rel="noopener noreferrer">
+                      <a href="https://wa.me/5511948572309" target="_blank" rel="noopener noreferrer">
                         <MessageCircle className="h-5 w-5" />
                       </a>
                     </Button>

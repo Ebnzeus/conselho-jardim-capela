@@ -46,7 +46,7 @@ export default function Footer() {
             <h3 className="text-lg font-semibold mb-4">Redes Sociais</h3>
             <div className="flex gap-4">
               <a
-                href="#"
+                href="https://www.facebook.com/profile.php?id=61583242474167"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-gray-800 p-3 rounded-full hover:bg-primary transition-colors"
@@ -55,11 +55,11 @@ export default function Footer() {
                 <Facebook className="h-5 w-5" />
               </a>
               <a
-                href="#"
+                href="https://wa.me/5511948572309"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-gray-800 p-3 rounded-full hover:bg-primary transition-colors"
-                aria-label="WhatsApp"
+                aria-label="WhatsApp - Jefferson"
               >
                 <MessageCircle className="h-5 w-5" />
               </a>

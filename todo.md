@@ -19,3 +19,11 @@
 - [x] Página "Sobre o Conselho"
 - [x] Página de contato
 - [x] Design responsivo (mobile/tablet/desktop)
+
+## Atualizações de Informações Reais
+
+- [x] Atualizar e-mail para jardimcapelaconselhogestor@gmail.com
+- [x] Adicionar contatos dos conselheiros (Jefferson, Jessica, Solange)
+- [x] Atualizar links do Facebook do Conselho
+- [x] Atualizar página de Contato com informações reais
+- [x] Atualizar Footer com links corretos do Facebook
