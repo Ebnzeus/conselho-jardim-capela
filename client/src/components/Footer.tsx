@@ -55,11 +55,11 @@ export default function Footer() {
                 <Facebook className="h-5 w-5" />
               </a>
               <a
-                href="https://wa.me/5511948572309"
+                href="https://chat.whatsapp.com/I2WXXQ3VXZyHKFNMnzsOLP"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-gray-800 p-3 rounded-full hover:bg-primary transition-colors"
-                aria-label="WhatsApp - Jefferson"
+                aria-label="Grupo WhatsApp"
               >
                 <MessageCircle className="h-5 w-5" />
               </a>

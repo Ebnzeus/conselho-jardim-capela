@@ -13,7 +13,7 @@ export default function AdminConfiguracoes() {
   const { loading, isAuthenticated } = useAuth();
   const [formData, setFormData] = useState({
     facebookUrl: "https://www.facebook.com/profile.php?id=61583242474167",
-    whatsappUrl: "https://wa.me/5511948572309",
+    whatsappUrl: "https://chat.whatsapp.com/I2WXXQ3VXZyHKFNMnzsOLP",
     instagramUrl: "",
     email: "jardimcapelaconselhogestor@gmail.com",
     phone: "Jefferson: (11) 94857-2309 | Jessica: (11) 96630-6571 | Solange: (11) 95120-3100",

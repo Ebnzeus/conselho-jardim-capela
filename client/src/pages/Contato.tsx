@@ -80,7 +80,7 @@ export default function Contato() {
                       </a>
                     </Button>
                     <Button variant="outline" size="icon" asChild>
-                      <a href="https://wa.me/5511948572309" target="_blank" rel="noopener noreferrer">
+                      <a href="https://chat.whatsapp.com/I2WXXQ3VXZyHKFNMnzsOLP" target="_blank" rel="noopener noreferrer">
                         <MessageCircle className="h-5 w-5" />
                       </a>
                     </Button>

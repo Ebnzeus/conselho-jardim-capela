@@ -27,3 +27,7 @@
 - [x] Atualizar links do Facebook do Conselho
 - [x] Atualizar página de Contato com informações reais
 - [x] Atualizar Footer com links corretos do Facebook
+
+## Atualização Link WhatsApp
+
+- [x] Atualizar link do WhatsApp para o grupo da comunidade
