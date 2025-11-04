@@ -19,6 +19,7 @@ import { Link } from "wouter";
 import { useEffect, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
+import ImageUpload from "@/components/ImageUpload";
 
 export default function AdminGaleria() {
   const { loading, isAuthenticated } = useAuth();
@@ -164,17 +165,25 @@ export default function AdminGaleria() {
                       onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     />
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="url">URL da {mediaType === "image" ? "Foto" : "Vídeo"} *</Label>
-                    <Input
-                      id="url"
-                      type="url"
+                  {mediaType === "image" ? (
+                    <ImageUpload
+                      label="Foto *"
                       value={formData.url}
-                      onChange={(e) => setFormData({ ...formData, url: e.target.value })}
-                      required
-                      placeholder={mediaType === "image" ? "https://exemplo.com/foto.jpg" : "https://youtube.com/watch?v=..."}
+                      onChange={(url) => setFormData({ ...formData, url })}
                     />
-                  </div>
+                  ) : (
+                    <div className="space-y-2">
+                      <Label htmlFor="url">URL do Vídeo *</Label>
+                      <Input
+                        id="url"
+                        type="url"
+                        value={formData.url}
+                        onChange={(e) => setFormData({ ...formData, url: e.target.value })}
+                        required
+                        placeholder="https://youtube.com/watch?v=..."
+                      />
+                    </div>
+                  )}
                   {mediaType === "video" && (
                     <div className="space-y-2">
                       <Label htmlFor="thumbnailUrl">URL da Thumbnail</Label>

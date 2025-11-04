@@ -4,6 +4,7 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import * as db from "./db";
+import { storagePut } from "./storage";
 
 export const appRouter = router({
   system: systemRouter,
@@ -108,6 +109,28 @@ export const appRouter = router({
       .input(z.object({ id: z.number() }))
       .mutation(async ({ input }) => {
         return await db.deleteMedia(input.id);
+      }),
+    uploadImage: protectedProcedure
+      .input(z.object({
+        filename: z.string(),
+        data: z.string(), // base64 data URL
+        contentType: z.string(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        // Extrair dados base64
+        const base64Data = input.data.split(',')[1];
+        const buffer = Buffer.from(base64Data, 'base64');
+        
+        // Gerar nome de arquivo único
+        const timestamp = Date.now();
+        const randomSuffix = Math.random().toString(36).substring(7);
+        const extension = input.filename.split('.').pop();
+        const fileKey = `uploads/${ctx.user.id}/${timestamp}-${randomSuffix}.${extension}`;
+        
+        // Upload para S3
+        const { url } = await storagePut(fileKey, buffer, input.contentType);
+        
+        return { url };
       }),
   }),
 });

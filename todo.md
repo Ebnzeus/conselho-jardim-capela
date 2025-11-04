@@ -31,3 +31,13 @@
 ## Atualização Link WhatsApp
 
 - [x] Atualizar link do WhatsApp para o grupo da comunidade
+
+## Melhorias de Layout e Acesso Admin
+
+- [x] Adicionar botão de Login/Admin visível no header
+- [x] Configurar pré-cadastro dos gestores como administradores
+  - jefferson905510@gmail.com
+  - jessicamorais110812@gmail.com
+  - Fryda29lll@gmail.com
+- [x] Melhorar layout geral do site
+- [x] Adicionar sistema de upload de imagens integrado

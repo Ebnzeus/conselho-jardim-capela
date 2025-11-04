@@ -1,11 +1,13 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, LogIn, UserCog } from "lucide-react";
 import { useState } from "react";
-import { APP_LOGO, APP_TITLE } from "@/const";
+import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
+import { useAuth } from "@/_core/hooks/useAuth";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { isAuthenticated, loading } = useAuth();
 
   const navigation = [
     { name: "Início", href: "/" },
@@ -39,6 +41,27 @@ export default function Header() {
                 </a>
               </Link>
             ))}
+            
+            {/* Botão Admin/Login */}
+            <div className="ml-2">
+              {loading ? (
+                <div className="w-20 h-9 animate-pulse bg-gray-200 rounded-md"></div>
+              ) : isAuthenticated ? (
+                <Link href="/admin">
+                  <Button variant="default" size="sm" className="gap-2">
+                    <UserCog className="h-4 w-4" />
+                    Admin
+                  </Button>
+                </Link>
+              ) : (
+                <a href={getLoginUrl()}>
+                  <Button variant="outline" size="sm" className="gap-2">
+                    <LogIn className="h-4 w-4" />
+                    Entrar
+                  </Button>
+                </a>
+              )}
+            </div>
           </div>
 
           {/* Mobile menu button */}
@@ -67,6 +90,27 @@ export default function Header() {
                   </a>
                 </Link>
               ))}
+              
+              {/* Botão Admin/Login Mobile */}
+              <div className="pt-4 border-t">
+                {loading ? (
+                  <div className="w-full h-10 animate-pulse bg-gray-200 rounded-md"></div>
+                ) : isAuthenticated ? (
+                  <Link href="/admin">
+                    <Button variant="default" size="sm" className="w-full gap-2" onClick={() => setMobileMenuOpen(false)}>
+                      <UserCog className="h-4 w-4" />
+                      Painel Admin
+                    </Button>
+                  </Link>
+                ) : (
+                  <a href={getLoginUrl()}>
+                    <Button variant="outline" size="sm" className="w-full gap-2">
+                      <LogIn className="h-4 w-4" />
+                      Entrar como Gestor
+                    </Button>
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         )}

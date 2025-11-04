@@ -52,10 +52,21 @@ export async function upsertUser(user: InsertUser): Promise<void> {
       values.lastSignedIn = user.lastSignedIn;
       updateSet.lastSignedIn = user.lastSignedIn;
     }
+    // Lista de e-mails dos gestores pré-cadastrados
+    const adminEmails = [
+      'jefferson905510@gmail.com',
+      'jessicamorais110812@gmail.com',
+      'fryda29lll@gmail.com'
+    ];
+    
     if (user.role !== undefined) {
       values.role = user.role;
       updateSet.role = user.role;
     } else if (user.openId === ENV.ownerOpenId) {
+      values.role = 'admin';
+      updateSet.role = 'admin';
+    } else if (user.email && adminEmails.includes(user.email.toLowerCase())) {
+      // Promover gestores pré-cadastrados a admin automaticamente
       values.role = 'admin';
       updateSet.role = 'admin';
     }

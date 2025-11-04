@@ -19,6 +19,7 @@ import { Link } from "wouter";
 import { useEffect, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
+import ImageUpload from "@/components/ImageUpload";
 
 export default function AdminNoticias() {
   const { user, loading, isAuthenticated } = useAuth();
@@ -188,15 +189,11 @@ export default function AdminNoticias() {
                       required
                     />
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="coverImage">URL da Imagem de Capa</Label>
-                    <Input
-                      id="coverImage"
-                      type="url"
-                      value={formData.coverImage}
-                      onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
-                    />
-                  </div>
+                  <ImageUpload
+                    label="Imagem de Capa"
+                    value={formData.coverImage}
+                    onChange={(url) => setFormData({ ...formData, coverImage: url })}
+                  />
                   <div className="flex items-center space-x-2">
                     <Checkbox
                       id="published"
