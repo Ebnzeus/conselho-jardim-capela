@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, residents, InsertResident, news, InsertNews, media, InsertMedia } from "../drizzle/schema";
+import { InsertUser, users, residents, InsertResident, news, InsertNews, media, InsertMedia, legislation, InsertLegislation } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -202,4 +202,50 @@ export async function deleteMedia(id: number) {
   }
 
   return await db.delete(media).where(eq(media.id, id));
+}
+
+// Legislation helpers
+export async function createLegislation(legislationItem: InsertLegislation) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.insert(legislation).values(legislationItem);
+}
+
+export async function getPublishedLegislation() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.select().from(legislation).where(eq(legislation.published, true)).orderBy(legislation.createdAt);
+}
+
+export async function getAllLegislation() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.select().from(legislation).orderBy(legislation.createdAt);
+}
+
+export async function updateLegislation(id: number, updates: Partial<InsertLegislation>) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.update(legislation).set(updates).where(eq(legislation.id, id));
+}
+
+export async function deleteLegislation(id: number) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.delete(legislation).where(eq(legislation.id, id));
 }

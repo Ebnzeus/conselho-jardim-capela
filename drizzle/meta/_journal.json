@@ -15,6 +15,13 @@
       "when": 1762283234365,
       "tag": "0001_chunky_dazzler",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1762364111210,
+      "tag": "0002_groovy_kronos",
+      "breakpoints": true
     }
   ]
 }

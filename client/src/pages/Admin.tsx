@@ -40,6 +40,13 @@ export default function Admin() {
       color: "bg-blue-500",
     },
     {
+      icon: FileText,
+      title: "Gerenciar Legislação",
+      description: "Adicionar leis, normas e documentos oficiais",
+      href: "/admin/legislacao",
+      color: "bg-indigo-500",
+    },
+    {
       icon: Image,
       title: "Gerenciar Galeria",
       description: "Upload e organização de fotos e vídeos",
@@ -73,7 +80,7 @@ export default function Admin() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {adminSections.map((section) => {
               const Icon = section.icon;
               return (

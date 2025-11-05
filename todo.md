@@ -45,3 +45,13 @@
 ## Adicionar E-mail do Desenvolvedor
 
 - [x] Adicionar ebnzeus@gmail.com como administrador para testes
+
+## Nova Seção de Legislação
+
+- [x] Criar tabela no banco de dados para documentos legais
+- [x] Criar página pública "Legislação" com categorias
+- [x] Implementar sistema de categorização (Leis Municipais, Diário Oficial, LDO/LOA, etc.)
+- [x] Criar painel admin para gerenciar documentos legais
+- [x] Adicionar suporte para upload de PDFs
+- [x] Adicionar link para Legislação no header
+- [x] Adicionar destaque para Legislação na página inicial

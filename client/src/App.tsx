@@ -7,6 +7,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
+import Legislacao from "./pages/Legislacao";
 import Noticias from "./pages/Noticias";
 import Galeria from "./pages/Galeria";
 import Sobre from "./pages/Sobre";
@@ -17,6 +18,7 @@ import AdminNoticias from "./pages/AdminNoticias";
 import AdminGaleria from "./pages/AdminGaleria";
 import AdminMoradores from "./pages/AdminMoradores";
 import AdminConfiguracoes from "./pages/AdminConfiguracoes";
+import AdminLegislacao from "./pages/AdminLegislacao";
 
 function Router() {
   return (
@@ -25,6 +27,7 @@ function Router() {
       <main className="flex-1">
         <Switch>
           <Route path={"/"} component={Home} />
+          <Route path={"/legislacao"} component={Legislacao} />
           <Route path="/noticias" component={Noticias} />
           <Route path="/galeria" component={Galeria} />
           <Route path="/sobre" component={Sobre} />
@@ -35,6 +38,7 @@ function Router() {
           <Route path="/admin/galeria" component={AdminGaleria} />
           <Route path="/admin/moradores" component={AdminMoradores} />
           <Route path="/admin/configuracoes" component={AdminConfiguracoes} />
+          <Route path="/admin/legislacao" component={AdminLegislacao} />
           <Route path={"/404"} component={NotFound} />
           <Route component={NotFound} />
         </Switch>

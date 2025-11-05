@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, Users, FileText, Image } from "lucide-react";
+import { ArrowRight, Users, FileText, Image, Scale } from "lucide-react";
 import { Link } from "wouter";
 
 export default function Home() {
@@ -10,6 +10,12 @@ export default function Home() {
       title: "Notícias e Ações",
       description: "Acompanhe todas as ações e iniciativas do Conselho Gestor",
       href: "/noticias",
+    },
+    {
+      icon: Scale,
+      title: "Legislação",
+      description: "Conheça as leis, normas e direitos dos moradores",
+      href: "/legislacao",
     },
     {
       icon: Image,
@@ -67,7 +73,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {features.map((feature) => {
               const Icon = feature.icon;
               return (

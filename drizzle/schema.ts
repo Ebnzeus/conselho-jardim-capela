@@ -92,3 +92,33 @@ export const siteSettings = mysqlTable("siteSettings", {
 
 export type SiteSetting = typeof siteSettings.$inferSelect;
 export type InsertSiteSetting = typeof siteSettings.$inferInsert;
+
+/**
+ * Tabela de legislação e documentos legais
+ */
+export const legislation = mysqlTable("legislation", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  category: mysqlEnum("category", [
+    "lei_municipal",
+    "diario_oficial",
+    "ldo",
+    "loa",
+    "conselho_gestor",
+    "direitos_moradores",
+    "obrigacoes_prefeitura",
+    "outras"
+  ]).notNull(),
+  documentUrl: text("documentUrl"),
+  externalLink: text("externalLink"),
+  referenceNumber: varchar("referenceNumber", { length: 100 }),
+  publishDate: timestamp("publishDate"),
+  addedBy: int("addedBy").notNull(),
+  published: boolean("published").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Legislation = typeof legislation.$inferSelect;
+export type InsertLegislation = typeof legislation.$inferInsert;

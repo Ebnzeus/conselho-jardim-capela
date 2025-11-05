@@ -133,6 +133,76 @@ export const appRouter = router({
         return { url };
       }),
   }),
+
+  legislation: router({
+    listPublished: publicProcedure.query(async () => {
+      return await db.getPublishedLegislation();
+    }),
+    listAll: protectedProcedure.query(async () => {
+      return await db.getAllLegislation();
+    }),
+    create: protectedProcedure
+      .input(z.object({
+        title: z.string(),
+        description: z.string().optional(),
+        category: z.enum([
+          "lei_municipal",
+          "diario_oficial",
+          "ldo",
+          "loa",
+          "conselho_gestor",
+          "direitos_moradores",
+          "obrigacoes_prefeitura",
+          "outras"
+        ]),
+        documentUrl: z.string().optional(),
+        externalLink: z.string().optional(),
+        referenceNumber: z.string().optional(),
+        publishDate: z.string().optional(),
+        published: z.boolean().default(true),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        return await db.createLegislation({
+          ...input,
+          publishDate: input.publishDate ? new Date(input.publishDate) : null,
+          addedBy: ctx.user.id,
+        });
+      }),
+    update: protectedProcedure
+      .input(z.object({
+        id: z.number(),
+        title: z.string().optional(),
+        description: z.string().optional(),
+        category: z.enum([
+          "lei_municipal",
+          "diario_oficial",
+          "ldo",
+          "loa",
+          "conselho_gestor",
+          "direitos_moradores",
+          "obrigacoes_prefeitura",
+          "outras"
+        ]).optional(),
+        documentUrl: z.string().optional(),
+        externalLink: z.string().optional(),
+        referenceNumber: z.string().optional(),
+        publishDate: z.string().optional(),
+        published: z.boolean().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, publishDate, ...updates } = input;
+        const finalUpdates: any = { ...updates };
+        if (publishDate) {
+          finalUpdates.publishDate = new Date(publishDate);
+        }
+        return await db.updateLegislation(id, finalUpdates);
+      }),
+    delete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return await db.deleteLegislation(input.id);
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;
