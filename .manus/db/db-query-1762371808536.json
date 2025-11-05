@@ -1,0 +1,9 @@
+{
+  "query": "DELETE FROM legislation WHERE category IN ('ldo', 'loa') AND (externalLink IS NULL OR externalLink = '' OR externalLink = 'https://legislacao.prefeitura.sp.gov.br/' OR externalLink = 'https://orcamento.sf.prefeitura.sp.gov.br/orcamento/loa.php')",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3s2w5XoeQHrqPjm.root --database jkrd5EddymqTmHBug2zm8G --execute DELETE FROM legislation WHERE category IN ('ldo', 'loa') AND (externalLink IS NULL OR externalLink = '' OR externalLink = 'https://legislacao.prefeitura.sp.gov.br/' OR externalLink = 'https://orcamento.sf.prefeitura.sp.gov.br/orcamento/loa.php')",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 199
+}

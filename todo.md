@@ -77,3 +77,4 @@
 
 - [x] Pesquisar LDOs e LOAs de São Paulo de 2020 a 2025
 - [x] Adicionar todas as LDOs e LOAs encontradas no banco de dados (12 documentos: 6 LDOs + 6 LOAs)
+- [x] Remover LDOs e LOAs sem conteúdo/link acessível (12 documentos genéricos removidos)
