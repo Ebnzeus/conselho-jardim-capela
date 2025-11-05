@@ -68,3 +68,7 @@
   - Legislação sobre Conselhos Gestores
   - LDO e LOA relacionadas ao bairro
 - [x] Configurar notificação automática aos gestores (via notifyOwner)
+
+## Adicionar Publicação do Diário Oficial
+
+- [x] Adicionar publicação oficial da nomeação dos conselheiros (DOC 144676972 - 21/10/2025)
