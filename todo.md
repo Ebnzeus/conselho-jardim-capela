@@ -72,3 +72,8 @@
 ## Adicionar Publicação do Diário Oficial
 
 - [x] Adicionar publicação oficial da nomeação dos conselheiros (DOC 144676972 - 21/10/2025)
+
+## Adicionar LDOs e LOAs desde 2020
+
+- [x] Pesquisar LDOs e LOAs de São Paulo de 2020 a 2025
+- [x] Adicionar todas as LDOs e LOAs encontradas no banco de dados (12 documentos: 6 LDOs + 6 LOAs)
