@@ -55,3 +55,16 @@
 - [x] Adicionar suporte para upload de PDFs
 - [x] Adicionar link para Legislação no header
 - [x] Adicionar destaque para Legislação na página inicial
+
+## Automação de Legislação
+
+- [x] Pesquisar API do Diário Oficial de São Paulo (não possui API pública)
+- [x] Criar script de seed com leis municipais pré-cadastradas (17 leis cadastradas)
+- [x] Implementar busca automática no Diário Oficial por "Jardim Capela"
+- [x] Sistema de atualização periódica (script pronto para cron job)
+- [x] Pré-carregar leis sobre:
+  - Direitos dos moradores
+  - Obrigações da Prefeitura
+  - Legislação sobre Conselhos Gestores
+  - LDO e LOA relacionadas ao bairro
+- [x] Configurar notificação automática aos gestores (via notifyOwner)

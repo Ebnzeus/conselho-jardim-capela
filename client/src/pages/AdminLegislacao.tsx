@@ -21,7 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { getLoginUrl } from "@/const";
-import { ArrowLeft, Plus, Edit, Trash2, FileText } from "lucide-react";
+import { ArrowLeft, Plus, Edit, Trash2, FileText, RefreshCw } from "lucide-react";
 import { Link } from "wouter";
 import { useEffect, useState } from "react";
 import { trpc } from "@/lib/trpc";
@@ -43,6 +43,7 @@ export default function AdminLegislacao() {
   const { user, loading, isAuthenticated } = useAuth();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<any>(null);
+  const scrapeMutation = trpc.legislation.scrape.useMutation();
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -179,13 +180,40 @@ export default function AdminLegislacao() {
                 Adicione e gerencie documentos legais, leis e normas
               </p>
             </div>
-            <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-              <DialogTrigger asChild>
-                <Button onClick={resetForm}>
-                  <Plus className="h-4 w-4 mr-2" />
-                  Adicionar Documento
-                </Button>
-              </DialogTrigger>
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                onClick={() => {
+                  toast.info("Buscando novas publicações...");
+                  scrapeMutation.mutate(undefined, {
+                    onSuccess: (result) => {
+                      if (result.success) {
+                        if (result.newPublications > 0) {
+                          toast.success(`${result.newPublications} nova(s) publicação(ões) encontrada(s)!`);
+                          refetch();
+                        } else {
+                          toast.info("Nenhuma nova publicação encontrada.");
+                        }
+                      } else {
+                        toast.error(result.error || "Erro ao buscar publicações");
+                      }
+                    },
+                    onError: () => {
+                      toast.error("Erro ao buscar publicações");
+                    },
+                  });
+                }}
+              >
+                <RefreshCw className="h-4 w-4 mr-2" />
+                Buscar Novas Publicações
+              </Button>
+              <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button onClick={resetForm}>
+                    <Plus className="h-4 w-4 mr-2" />
+                    Adicionar Documento
+                  </Button>
+                </DialogTrigger>
               <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>
@@ -299,6 +327,7 @@ export default function AdminLegislacao() {
                 </form>
               </DialogContent>
             </Dialog>
+            </div>
           </div>
 
           <div className="space-y-4">

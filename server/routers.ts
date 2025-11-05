@@ -5,6 +5,7 @@ import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import * as db from "./db";
 import { storagePut } from "./storage";
+import { scrapeDiarioOficial } from "./legislation-scraper";
 
 export const appRouter = router({
   system: systemRouter,
@@ -201,6 +202,10 @@ export const appRouter = router({
       .input(z.object({ id: z.number() }))
       .mutation(async ({ input }) => {
         return await db.deleteLegislation(input.id);
+      }),
+    scrape: protectedProcedure
+      .mutation(async () => {
+        return await scrapeDiarioOficial();
       }),
   }),
 });
