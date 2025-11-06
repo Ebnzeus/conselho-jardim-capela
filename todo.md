@@ -84,3 +84,8 @@
 - [x] Verificar categorias atuais dos documentos no banco de dados
 - [x] Corrigir categorização para que leis apareçam em "Leis Municipais" (16 leis agora em lei_municipal)
 - [x] Verificar se filtros na página Legislacao.tsx estão corretos
+
+## Adicionar Links das Leis Municipais
+
+- [x] Pesquisar links oficiais de todas as 16 leis municipais cadastradas
+- [x] Atualizar banco de dados com os links para leitura na íntegra (12 leis com links oficiais)

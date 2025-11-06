@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE legislation SET documentUrl = 'https://legislacao.prefeitura.sp.gov.br/leis/lei-13885-de-25-de-agosto-de-2004' WHERE referenceNumber = 'Lei 13.885/2004'",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3s2w5XoeQHrqPjm.root --database jkrd5EddymqTmHBug2zm8G --execute UPDATE legislation SET documentUrl = 'https://legislacao.prefeitura.sp.gov.br/leis/lei-13885-de-25-de-agosto-de-2004' WHERE referenceNumber = 'Lei 13.885/2004'",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 54
+}

@@ -1,0 +1,8 @@
+{
+  "query": "UPDATE legislation SET url = 'https://legislacao.prefeitura.sp.gov.br/leis/lei-13885-de-25-de-agosto-de-2004' WHERE referenceNumber = 'Lei 13.885/2004'",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3s2w5XoeQHrqPjm.root --database jkrd5EddymqTmHBug2zm8G --execute UPDATE legislation SET url = 'https://legislacao.prefeitura.sp.gov.br/leis/lei-13885-de-25-de-agosto-de-2004' WHERE referenceNumber = 'Lei 13.885/2004'",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1054 (42S22) at line 1: Unknown column 'url' in 'field list'"
+  ]
+}

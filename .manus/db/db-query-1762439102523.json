@@ -1,0 +1,70 @@
+{
+  "query": "SELECT id, title, referenceNumber FROM legislation WHERE category = 'lei_municipal' ORDER BY id",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3s2w5XoeQHrqPjm.root --database jkrd5EddymqTmHBug2zm8G --execute SELECT id, title, referenceNumber FROM legislation WHERE category = 'lei_municipal' ORDER BY id",
+  "rows": [
+    {
+      "id": "4",
+      "title": "Lei Orgânica do Município de São Paulo",
+      "referenceNumber": "Lei Orgânica Municipal"
+    },
+    {
+      "id": "5",
+      "title": "Lei Municipal nº 16.050/2014 - Plano Diretor Estratégico",
+      "referenceNumber": "Lei 16.050/2014"
+    },
+    {
+      "id": "6",
+      "title": "Lei Municipal nº 16.402/2016 - Lei de Parcelamento, Uso e Ocupação do Solo",
+      "referenceNumber": "Lei 16.402/2016"
+    },
+    {
+      "id": "7",
+      "title": "Lei Municipal nº 15.442/2011 - Limpeza de Imóveis",
+      "referenceNumber": "Lei 15.442/2011"
+    },
+    {
+      "id": "8",
+      "title": "Lei Federal nº 12.527/2011 - Lei de Acesso à Informação",
+      "referenceNumber": "Lei Federal 12.527/2011"
+    },
+    {
+      "id": "9",
+      "title": "Lei Complementar Federal nº 101/2000 - Lei de Responsabilidade Fiscal",
+      "referenceNumber": "LC 101/2000"
+    },
+    {
+      "id": "10",
+      "title": "Código de Obras e Edificações - Lei Municipal nº 16.642/2017",
+      "referenceNumber": "Lei 16.642/2017"
+    },
+    {
+      "id": "11",
+      "title": "Lei Municipal nº 13.725/2004 - Código Sanitário Municipal",
+      "referenceNumber": "Lei 13.725/2004"
+    },
+    {
+      "id": "12",
+      "title": "Lei Municipal nº 16.974/2018 - Política Municipal de Saneamento Básico",
+      "referenceNumber": "Lei 16.974/2018"
+    },
+    {
+      "id": "13",
+      "title": "Lei Municipal nº 16.050/2014 - Áreas Verdes e Meio Ambiente",
+      "referenceNumber": "Lei 16.050/2014 - Cap. Meio Ambiente"
+    },
+    {
+      "id": "14",
+      "title": "Lei Municipal nº 16.673/2017 - Política Municipal de Mobilidade Urbana",
+      "referenceNumber": "Lei 16.673/2017"
+    },
+    {
+      "id": "15",
+      "title": "Lei Municipal nº 13.866/2004 - Guarda Civil Metropolitana",
+      "referenceNumber": "Lei 13.866/2004"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\treferenceNumber\n4\tLei Orgânica do Município de São Paulo\tLei Orgânica Municipal\n5\tLei Municipal nº 16.050/2014 - Plano Diretor Estratégico\tLei 16.050/2014\n6\tLei Municipal nº 16.402/2016 - Lei de Parcelamento, Uso e Ocupação do Solo\tLei 16.402/2016\n7\tLei Municipal nº 15.442/2011 - Limpeza de Imóveis\tLei 15.442/2011\n8\tLei Federal nº 12.527/2011 - Lei de Acesso à Informação\tLei Federal 12.527/2011\n9\tLei Complementar Federal nº 101/2000 - Lei de Responsabilidade Fiscal\tLC 101/2000\n10\tCódigo de Obras e Edificações - Lei Municipal nº 16.642/2017\tLei 16.642/2017\n11\tLei Municipal nº 13.725/2004 - Código Sanitário Municipal\tLei 13.725/2004\n12\tLei Municipal nº 16.974/2018 - Política Municipal de Saneamento Básico\tLei 16.974/2018\n13\tLei Municipal nº 16.050/2014 - Áreas Verdes e Meio Ambiente\tLei 16.050/2014 - Cap. Meio Ambiente\n14\tLei Municipal nº 16.673/2017 - Política Municipal de Mobilidade Urbana\tLei 16.673/2017\n15\tLei Municipal nº 13.866/2004 - Guarda Civil Metropolitana\tLei 13.866/2004\n",
+  "stderr": "",
+  "execution_time_ms": 137
+}

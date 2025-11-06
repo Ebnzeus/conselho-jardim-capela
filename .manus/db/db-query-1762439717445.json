@@ -1,0 +1,30 @@
+{
+  "query": "SELECT referenceNumber, documentUrl FROM legislation WHERE category = 'lei_municipal' LIMIT 5",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3s2w5XoeQHrqPjm.root --database jkrd5EddymqTmHBug2zm8G --execute SELECT referenceNumber, documentUrl FROM legislation WHERE category = 'lei_municipal' LIMIT 5",
+  "rows": [
+    {
+      "referenceNumber": "Lei Orgânica Municipal",
+      "documentUrl": "NULL"
+    },
+    {
+      "referenceNumber": "Lei 16.050/2014",
+      "documentUrl": "https://legislacao.prefeitura.sp.gov.br/leis/lei-16050-de-31-de-julho-de-2014"
+    },
+    {
+      "referenceNumber": "Lei 16.402/2016",
+      "documentUrl": "https://legislacao.prefeitura.sp.gov.br/leis/lei-16402-de-22-de-marco-de-2016"
+    },
+    {
+      "referenceNumber": "Lei 15.442/2011",
+      "documentUrl": "https://legislacao.prefeitura.sp.gov.br/leis/lei-15442-de-9-de-setembro-de-2011"
+    },
+    {
+      "referenceNumber": "Lei Federal 12.527/2011",
+      "documentUrl": "NULL"
+    }
+  ],
+  "messages": [],
+  "stdout": "referenceNumber\tdocumentUrl\nLei Orgânica Municipal\tNULL\nLei 16.050/2014\thttps://legislacao.prefeitura.sp.gov.br/leis/lei-16050-de-31-de-julho-de-2014\nLei 16.402/2016\thttps://legislacao.prefeitura.sp.gov.br/leis/lei-16402-de-22-de-marco-de-2016\nLei 15.442/2011\thttps://legislacao.prefeitura.sp.gov.br/leis/lei-15442-de-9-de-setembro-de-2011\nLei Federal 12.527/2011\tNULL\n",
+  "stderr": "",
+  "execution_time_ms": 55
+}
