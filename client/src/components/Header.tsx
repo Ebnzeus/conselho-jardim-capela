@@ -36,10 +36,8 @@ export default function Header() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-6">
             {navigation.map((item) => (
-              <Link key={item.name} href={item.href}>
-                <a className="text-sm font-medium text-gray-700 hover:text-primary transition-colors">
-                  {item.name}
-                </a>
+              <Link key={item.name} href={item.href} className="text-sm font-medium text-gray-700 hover:text-primary transition-colors">
+                {item.name}
               </Link>
             ))}
             

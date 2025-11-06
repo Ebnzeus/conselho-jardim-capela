@@ -89,3 +89,8 @@
 
 - [x] Pesquisar links oficiais de todas as 16 leis municipais cadastradas
 - [x] Atualizar banco de dados com os links para leitura na íntegra (12 leis com links oficiais)
+
+## Correções de Bugs
+
+- [x] Corrigir tags <a> aninhadas no Header (erro de hydration)
+- [x] Verificar e corrigir link da Lei 13.885/2004 (link está correto e funcionando)
