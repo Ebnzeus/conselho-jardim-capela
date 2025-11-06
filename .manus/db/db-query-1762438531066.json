@@ -1,0 +1,90 @@
+{
+  "query": "SELECT id, title, category FROM legislation LIMIT 20",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3s2w5XoeQHrqPjm.root --database jkrd5EddymqTmHBug2zm8G --execute SELECT id, title, category FROM legislation LIMIT 20",
+  "rows": [
+    {
+      "id": "1",
+      "title": "Lei Municipal nº 13.399/2002",
+      "category": "conselho_gestor"
+    },
+    {
+      "id": "2",
+      "title": "Decreto Municipal nº 43.407/2003",
+      "category": "conselho_gestor"
+    },
+    {
+      "id": "3",
+      "title": "Lei Municipal nº 13.881/2004 - Participação Popular",
+      "category": "conselho_gestor"
+    },
+    {
+      "id": "4",
+      "title": "Lei Orgânica do Município de São Paulo",
+      "category": "direitos_moradores"
+    },
+    {
+      "id": "5",
+      "title": "Lei Municipal nº 16.050/2014 - Plano Diretor Estratégico",
+      "category": "direitos_moradores"
+    },
+    {
+      "id": "6",
+      "title": "Lei Municipal nº 16.402/2016 - Lei de Parcelamento, Uso e Ocupação do Solo",
+      "category": "direitos_moradores"
+    },
+    {
+      "id": "7",
+      "title": "Lei Municipal nº 15.442/2011 - Limpeza de Imóveis",
+      "category": "direitos_moradores"
+    },
+    {
+      "id": "8",
+      "title": "Lei Federal nº 12.527/2011 - Lei de Acesso à Informação",
+      "category": "obrigacoes_prefeitura"
+    },
+    {
+      "id": "9",
+      "title": "Lei Complementar Federal nº 101/2000 - Lei de Responsabilidade Fiscal",
+      "category": "obrigacoes_prefeitura"
+    },
+    {
+      "id": "10",
+      "title": "Código de Obras e Edificações - Lei Municipal nº 16.642/2017",
+      "category": "obrigacoes_prefeitura"
+    },
+    {
+      "id": "11",
+      "title": "Lei Municipal nº 13.725/2004 - Código Sanitário Municipal",
+      "category": "direitos_moradores"
+    },
+    {
+      "id": "12",
+      "title": "Lei Municipal nº 16.974/2018 - Política Municipal de Saneamento Básico",
+      "category": "direitos_moradores"
+    },
+    {
+      "id": "13",
+      "title": "Lei Municipal nº 16.050/2014 - Áreas Verdes e Meio Ambiente",
+      "category": "direitos_moradores"
+    },
+    {
+      "id": "14",
+      "title": "Lei Municipal nº 16.673/2017 - Política Municipal de Mobilidade Urbana",
+      "category": "direitos_moradores"
+    },
+    {
+      "id": "15",
+      "title": "Lei Municipal nº 13.866/2004 - Guarda Civil Metropolitana",
+      "category": "direitos_moradores"
+    },
+    {
+      "id": "30001",
+      "title": "Notificação - Resultado da Eleição do Conselho Gestor Jardim Capela",
+      "category": "diario_oficial"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tcategory\n1\tLei Municipal nº 13.399/2002\tconselho_gestor\n2\tDecreto Municipal nº 43.407/2003\tconselho_gestor\n3\tLei Municipal nº 13.881/2004 - Participação Popular\tconselho_gestor\n4\tLei Orgânica do Município de São Paulo\tdireitos_moradores\n5\tLei Municipal nº 16.050/2014 - Plano Diretor Estratégico\tdireitos_moradores\n6\tLei Municipal nº 16.402/2016 - Lei de Parcelamento, Uso e Ocupação do Solo\tdireitos_moradores\n7\tLei Municipal nº 15.442/2011 - Limpeza de Imóveis\tdireitos_moradores\n8\tLei Federal nº 12.527/2011 - Lei de Acesso à Informação\tobrigacoes_prefeitura\n9\tLei Complementar Federal nº 101/2000 - Lei de Responsabilidade Fiscal\tobrigacoes_prefeitura\n10\tCódigo de Obras e Edificações - Lei Municipal nº 16.642/2017\tobrigacoes_prefeitura\n11\tLei Municipal nº 13.725/2004 - Código Sanitário Municipal\tdireitos_moradores\n12\tLei Municipal nº 16.974/2018 - Política Municipal de Saneamento Básico\tdireitos_moradores\n13\tLei Municipal nº 16.050/2014 - Áreas Verdes e Meio Ambiente\tdireitos_moradores\n14\tLei Municipal nº 16.673/2017 - Política Municipal de Mobilidade Urbana\tdireitos_moradores\n15\tLei Municipal nº 13.866/2004 - Guarda Civil Metropolitana\tdireitos_moradores\n30001\tNotificação - Resultado da Eleição do Conselho Gestor Jardim Capela\tdiario_oficial\n",
+  "stderr": "",
+  "execution_time_ms": 49
+}

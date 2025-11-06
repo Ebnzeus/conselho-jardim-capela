@@ -78,3 +78,9 @@
 - [x] Pesquisar LDOs e LOAs de São Paulo de 2020 a 2025
 - [x] Adicionar todas as LDOs e LOAs encontradas no banco de dados (12 documentos: 6 LDOs + 6 LOAs)
 - [x] Remover LDOs e LOAs sem conteúdo/link acessível (12 documentos genéricos removidos)
+
+## Corrigir Categorização de Legislação
+
+- [x] Verificar categorias atuais dos documentos no banco de dados
+- [x] Corrigir categorização para que leis apareçam em "Leis Municipais" (16 leis agora em lei_municipal)
+- [x] Verificar se filtros na página Legislacao.tsx estão corretos

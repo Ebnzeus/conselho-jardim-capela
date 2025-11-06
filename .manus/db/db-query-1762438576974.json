@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE legislation SET category = 'lei_municipal' WHERE category IN ('conselhos_gestores', 'direitos_moradores', 'obrigacoes_prefeitura', 'outras')",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3s2w5XoeQHrqPjm.root --database jkrd5EddymqTmHBug2zm8G --execute UPDATE legislation SET category = 'lei_municipal' WHERE category IN ('conselhos_gestores', 'direitos_moradores', 'obrigacoes_prefeitura', 'outras')",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 55
+}
