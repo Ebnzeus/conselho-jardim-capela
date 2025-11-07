@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, residents, InsertResident, news, InsertNews, media, InsertMedia, legislation, InsertLegislation, events, announcements } from "../drizzle/schema";
+import { InsertUser, users, residents, InsertResident, news, InsertNews, media, InsertMedia, legislation, InsertLegislation, events, announcements, newsImages, InsertNewsImage } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -292,4 +292,41 @@ export async function getAllAnnouncements() {
   }
 
   return await db.select().from(announcements).orderBy(announcements.createdAt);
+}
+
+// NewsImages helpers
+export async function addNewsImage(newsImage: InsertNewsImage) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.insert(newsImages).values(newsImage);
+}
+
+export async function getNewsImages(newsId: number) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.select().from(newsImages).where(eq(newsImages.newsId, newsId)).orderBy(newsImages.order);
+}
+
+export async function deleteNewsImage(id: number) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.delete(newsImages).where(eq(newsImages.id, id));
+}
+
+export async function deleteAllNewsImages(newsId: number) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.delete(newsImages).where(eq(newsImages.newsId, newsId));
 }

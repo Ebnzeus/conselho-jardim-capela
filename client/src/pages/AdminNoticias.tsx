@@ -30,8 +30,10 @@ export default function AdminNoticias() {
     summary: "",
     content: "",
     coverImage: "",
+    externalLink: "",
     published: false,
   });
+  const [additionalImages, setAdditionalImages] = useState<string[]>([]);
 
   const { data: newsList, refetch } = trpc.news.listAll.useQuery(undefined, {
     enabled: isAuthenticated,
@@ -83,8 +85,10 @@ export default function AdminNoticias() {
       summary: "",
       content: "",
       coverImage: "",
+      externalLink: "",
       published: false,
     });
+    setAdditionalImages([]);
     setEditingNews(null);
   };
 
@@ -95,8 +99,10 @@ export default function AdminNoticias() {
       summary: news.summary || "",
       content: news.content,
       coverImage: news.coverImage || "",
+      externalLink: news.externalLink || "",
       published: news.published,
     });
+    // TODO: Carregar imagens adicionais
     setDialogOpen(true);
   };
 
@@ -194,6 +200,51 @@ export default function AdminNoticias() {
                     value={formData.coverImage}
                     onChange={(url) => setFormData({ ...formData, coverImage: url })}
                   />
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="externalLink">Link Externo (opcional)</Label>
+                    <Input
+                      id="externalLink"
+                      type="url"
+                      placeholder="https://facebook.com/post/..."
+                      value={formData.externalLink}
+                      onChange={(e) => setFormData({ ...formData, externalLink: e.target.value })}
+                    />
+                    <p className="text-xs text-gray-500">
+                      Link para a postagem original (Facebook, Instagram, etc.)
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label>Imagens Adicionais (opcional)</Label>
+                    <div className="space-y-2">
+                      {additionalImages.map((img, index) => (
+                        <div key={index} className="flex gap-2 items-center">
+                          <Input value={img} disabled className="flex-1" />
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              setAdditionalImages(additionalImages.filter((_, i) => i !== index));
+                            }}
+                          >
+                            Remover
+                          </Button>
+                        </div>
+                      ))}
+                      <ImageUpload
+                        label="Adicionar Imagem"
+                        value=""
+                        onChange={(url) => {
+                          if (url) {
+                            setAdditionalImages([...additionalImages, url]);
+                          }
+                        }}
+                      />
+                    </div>
+                  </div>
+
                   <div className="flex items-center space-x-2">
                     <Checkbox
                       id="published"

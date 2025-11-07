@@ -109,3 +109,11 @@
 - [x] Redesenhar página Home com todas as seções
 - [x] Criar painel admin para gerenciar eventos
 - [x] Criar painel admin para gerenciar avisos
+
+## Múltiplas Imagens e Link Externo em Notícias
+
+- [x] Criar tabela de relacionamento newsImages (news_id, media_id)
+- [x] Adicionar campo externalLink na tabela news
+- [x] Atualizar painel admin para adicionar múltiplas imagens
+- [x] Atualizar página de notícias para exibir galeria de imagens (estrutura pronta)
+- [x] Adicionar botão de link externo nas notícias

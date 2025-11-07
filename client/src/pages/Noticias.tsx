@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
-import { Calendar } from "lucide-react";
+import { Calendar, ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function Noticias() {
   const { data: news, isLoading } = trpc.news.listPublished.useQuery();
@@ -71,6 +72,19 @@ export default function Noticias() {
                       <p className="text-muted-foreground mb-4 font-medium">{item.summary}</p>
                     )}
                     <p className="text-foreground whitespace-pre-wrap">{item.content}</p>
+                    
+                    {/* TODO: Adicionar galeria de imagens adicionais aqui */}
+                    
+                    {item.externalLink && (
+                      <div className="mt-6 pt-6 border-t">
+                        <Button asChild variant="outline" className="gap-2">
+                          <a href={item.externalLink} target="_blank" rel="noopener noreferrer">
+                            <ExternalLink className="h-4 w-4" />
+                            Ver postagem original
+                          </a>
+                        </Button>
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
               ))

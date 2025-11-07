@@ -53,6 +53,7 @@ export const news = mysqlTable("news", {
   content: text("content").notNull(),
   summary: text("summary"),
   coverImage: text("coverImage"),
+  externalLink: text("externalLink"),
   authorId: int("authorId").notNull(),
   published: boolean("published").default(false).notNull(),
   publishedAt: timestamp("publishedAt"),
@@ -159,3 +160,17 @@ export const announcements = mysqlTable("announcements", {
 
 export type Announcement = typeof announcements.$inferSelect;
 export type InsertAnnouncement = typeof announcements.$inferInsert;
+
+/**
+ * Relacionamento entre notícias e imagens (múltiplas imagens por notícia)
+ */
+export const newsImages = mysqlTable("newsImages", {
+  id: int("id").autoincrement().primaryKey(),
+  newsId: int("newsId").notNull(),
+  mediaId: int("mediaId").notNull(),
+  order: int("order").default(0).notNull(), // Ordem de exibição das imagens
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type NewsImage = typeof newsImages.$inferSelect;
+export type InsertNewsImage = typeof newsImages.$inferInsert;
