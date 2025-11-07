@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, residents, InsertResident, news, InsertNews, media, InsertMedia, legislation, InsertLegislation } from "../drizzle/schema";
+import { InsertUser, users, residents, InsertResident, news, InsertNews, media, InsertMedia, legislation, InsertLegislation, events, announcements } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -248,4 +248,48 @@ export async function deleteLegislation(id: number) {
   }
 
   return await db.delete(legislation).where(eq(legislation.id, id));
+}
+
+// Events helpers
+export async function getUpcomingEvents() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  const now = new Date();
+  return await db.select().from(events)
+    .where(eq(events.published, true))
+    .orderBy(events.eventDate);
+}
+
+export async function getAllEvents() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.select().from(events).orderBy(events.eventDate);
+}
+
+// Announcements helpers
+export async function getActiveAnnouncements() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  const now = new Date();
+  return await db.select().from(announcements)
+    .where(eq(announcements.published, true))
+    .orderBy(announcements.createdAt);
+}
+
+export async function getAllAnnouncements() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.select().from(announcements).orderBy(announcements.createdAt);
 }

@@ -2,7 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getLoginUrl } from "@/const";
-import { FileText, Image, Users, Plus, Settings } from "lucide-react";
+import { FileText, Image, Users, Plus, Settings, Calendar, AlertCircle } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useEffect } from "react";
 
@@ -38,6 +38,20 @@ export default function Admin() {
       description: "Criar, editar e publicar notícias e ações do Conselho",
       href: "/admin/noticias",
       color: "bg-blue-500",
+    },
+    {
+      icon: Calendar,
+      title: "Gerenciar Eventos",
+      description: "Adicionar e gerenciar eventos e reuniões do Conselho",
+      href: "/admin/eventos",
+      color: "bg-teal-500",
+    },
+    {
+      icon: AlertCircle,
+      title: "Gerenciar Avisos",
+      description: "Criar avisos importantes para os moradores",
+      href: "/admin/avisos",
+      color: "bg-orange-500",
     },
     {
       icon: FileText,

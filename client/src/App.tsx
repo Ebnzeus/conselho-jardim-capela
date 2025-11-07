@@ -19,6 +19,8 @@ import AdminGaleria from "./pages/AdminGaleria";
 import AdminMoradores from "./pages/AdminMoradores";
 import AdminConfiguracoes from "./pages/AdminConfiguracoes";
 import AdminLegislacao from "./pages/AdminLegislacao";
+import AdminEventos from "./pages/AdminEventos";
+import AdminAvisos from "./pages/AdminAvisos";
 
 function Router() {
   return (
@@ -39,6 +41,8 @@ function Router() {
           <Route path="/admin/moradores" component={AdminMoradores} />
           <Route path="/admin/configuracoes" component={AdminConfiguracoes} />
           <Route path="/admin/legislacao" component={AdminLegislacao} />
+          <Route path="/admin/eventos" component={AdminEventos} />
+          <Route path="/admin/avisos" component={AdminAvisos} />
           <Route path={"/404"} component={NotFound} />
           <Route component={NotFound} />
         </Switch>

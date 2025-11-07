@@ -208,6 +208,24 @@ export const appRouter = router({
         return await scrapeDiarioOficial();
       }),
   }),
+
+  events: router({
+    listUpcoming: publicProcedure.query(async () => {
+      return await db.getUpcomingEvents();
+    }),
+    listAll: protectedProcedure.query(async () => {
+      return await db.getAllEvents();
+    }),
+  }),
+
+  announcements: router({
+    listActive: publicProcedure.query(async () => {
+      return await db.getActiveAnnouncements();
+    }),
+    listAll: protectedProcedure.query(async () => {
+      return await db.getAllAnnouncements();
+    }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

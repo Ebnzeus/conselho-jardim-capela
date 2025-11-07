@@ -94,3 +94,18 @@
 
 - [x] Corrigir tags <a> aninhadas no Header (erro de hydration)
 - [x] Verificar e corrigir link da Lei 13.885/2004 (link está correto e funcionando)
+
+## Home Page Dinâmica com Destaques
+
+- [x] Criar tabela de eventos no banco de dados
+- [x] Criar tabela de avisos importantes no banco de dados
+- [x] Desenvolver componente de carrossel para notícias em destaque
+- [x] Criar seção de próximos eventos
+- [x] Criar seção de últimas notícias em cards (integrado ao carrossel)
+- [x] Criar seção de galeria em destaque
+- [x] Criar seção de avisos importantes
+- [x] Criar seção de conquistas recentes do bairro (integrado aos eventos)
+- [x] Criar seção de legislação recente
+- [x] Redesenhar página Home com todas as seções
+- [x] Criar painel admin para gerenciar eventos
+- [x] Criar painel admin para gerenciar avisos
