@@ -130,3 +130,37 @@
 - [x] Ajustar validações de tipo de arquivo (10MB para PDF, 5MB para imagens)
 - [x] Atualizar exibição para mostrar ícone/link de PDF quando não for imagem
 - [x] Integrar FileUpload na página de Legislação
+
+## Melhorias de Design e Layout (Redesign Completo)
+
+- [x] Redesenhar página inicial com layout mais moderno e atraente
+- [x] Melhorar hero section com gradientes e imagens de fundo
+- [x] Atualizar tipografia global (fontes mais modernas - Inter e Poppins)
+- [x] Revisar paleta de cores (verde mais sofisticado)
+- [x] Melhorar espaçamentos e hierarquia visual
+- [x] Adicionar animações sutis de entrada (fade-in, slide-in, fade-in-up)
+- [x] Implementar hover effects nos cards e botões
+- [x] Melhorar carrossel de notícias (transições suaves)
+- [x] Redesenhar seções de eventos e avisos
+- [x] Melhorar footer com design mais limpo
+- [x] Adicionar ícones mais expressivos
+- [ ] Implementar skeleton loading states
+- [x] Melhorar responsividade mobile (testar todos os breakpoints)
+
+## Correções de Funcionalidade - PDFs
+
+- [x] Verificar e corrigir upload de PDFs na Legislação
+- [x] Garantir que PDFs apareçam corretamente na listagem
+- [x] Adicionar preview/ícone adequado para arquivos PDF
+- [x] Testar download de PDFs
+- [x] Verificar integração de PDFs na home (Legislação Recente)
+
+## Melhorias de UX/Engajamento
+
+- [ ] Adicionar breadcrumbs para navegação
+- [x] Implementar loading states visuais
+- [x] Adicionar mensagens de feedback mais claras
+- [x] Melhorar CTAs (Call-to-Actions) com mais destaque
+- [ ] Adicionar seção de FAQ na página inicial
+- [x] Implementar scroll suave entre seções
+- [ ] Adicionar botão "Voltar ao topo"

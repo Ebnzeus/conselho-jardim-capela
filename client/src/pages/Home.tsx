@@ -12,7 +12,8 @@ import {
   Calendar,
   AlertCircle,
   Trophy,
-  ArrowRight
+  ArrowRight,
+  ExternalLink
 } from "lucide-react";
 
 export default function Home() {
@@ -41,30 +42,37 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col">
       {/* Hero Section com Carrossel */}
-      <section className="bg-gradient-to-b from-green-50 to-white py-12">
-        <div className="container">
-          {highlightedNews.length > 0 && (
-            <NewsCarousel news={highlightedNews} />
-          )}
-          
-          {highlightedNews.length === 0 && (
-            <div className="text-center py-20">
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                Bem-vindo ao Conselho Gestor Jardim Capela
+      <section className="relative bg-gradient-to-br from-green-600 via-green-700 to-green-800 py-16 md:py-20 overflow-hidden">
+        {/* Padrão decorativo de fundo */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+        </div>
+        
+        <div className="container relative z-10">
+          {highlightedNews.length > 0 ? (
+            <div className="animate-fade-in">
+              <NewsCarousel news={highlightedNews} />
+            </div>
+          ) : (
+            <div className="text-center py-12 md:py-20 animate-fade-in">
+              <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                Bem-vindo ao<br />
+                <span className="text-green-100">Conselho Gestor Jardim Capela</span>
               </h1>
-              <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+              <p className="text-xl md:text-2xl text-green-50 mb-10 max-w-3xl mx-auto leading-relaxed">
                 Trabalhando juntos pelo desenvolvimento e bem-estar da nossa comunidade.
                 Transparência, participação e compromisso com o bairro.
               </p>
-              <div className="flex gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/noticias">
-                  <Button size="lg">
+                  <Button size="lg" variant="secondary" className="text-lg px-8 py-6 shadow-lg hover:shadow-xl transition-all">
                     Ver Notícias
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </Link>
                 <Link href="/cadastro">
-                  <Button variant="outline" size="lg">
+                  <Button size="lg" variant="outline" className="text-lg px-8 py-6 bg-white/10 text-white border-white/30 hover:bg-white/20 backdrop-blur-sm">
                     Cadastre-se
                   </Button>
                 </Link>
@@ -76,16 +84,19 @@ export default function Home() {
 
       {/* Avisos Importantes */}
       {activeAnnouncements.length > 0 && (
-        <section className="bg-yellow-50 border-y border-yellow-200 py-6">
+        <section className="bg-gradient-to-r from-yellow-50 to-amber-50 border-y border-yellow-200 py-6 shadow-sm animate-slide-in-down">
           <div className="container">
-            <div className="flex items-start gap-3">
-              <AlertCircle className="h-6 w-6 text-yellow-600 flex-shrink-0 mt-1" />
+            <div className="flex items-start gap-4">
+              <div className="flex-shrink-0 bg-yellow-400 rounded-full p-2">
+                <AlertCircle className="h-6 w-6 text-yellow-900" />
+              </div>
               <div className="flex-1">
-                <h3 className="font-semibold text-yellow-900 mb-2">Avisos Importantes</h3>
-                <div className="space-y-2">
+                <h3 className="font-bold text-yellow-900 mb-3 text-lg">⚠️ Avisos Importantes</h3>
+                <div className="space-y-3">
                   {activeAnnouncements.map((announcement) => (
-                    <div key={announcement.id} className="text-sm text-yellow-800">
-                      <strong>{announcement.title}:</strong> {announcement.content}
+                    <div key={announcement.id} className="bg-white/60 rounded-lg p-3 border border-yellow-200">
+                      <strong className="text-yellow-900">{announcement.title}:</strong>{" "}
+                      <span className="text-yellow-800">{announcement.content}</span>
                     </div>
                   ))}
                 </div>
@@ -97,33 +108,45 @@ export default function Home() {
 
       {/* Próximos Eventos */}
       {nextEvents.length > 0 && (
-        <section className="py-16 bg-white">
+        <section className="py-20 bg-gradient-to-b from-white to-gray-50 animate-fade-in">
           <div className="container">
-            <div className="flex items-center justify-between mb-8">
-              <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-2">Próximos Eventos</h2>
-                <p className="text-gray-600">Participe das reuniões e atividades do Conselho</p>
+            <div className="text-center mb-12">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-2xl mb-4">
+                <Calendar className="h-8 w-8 text-green-600" />
               </div>
-              <Calendar className="h-12 w-12 text-primary" />
+              <h2 className="text-4xl font-bold text-gray-900 mb-3">Próximos Eventos</h2>
+              <p className="text-xl text-gray-600">Participe das reuniões e atividades do Conselho</p>
             </div>
             
-            <div className="grid md:grid-cols-3 gap-6">
-              {nextEvents.map((event) => (
-                <Card key={event.id} className="hover:shadow-lg transition-shadow">
+            <div className="grid md:grid-cols-3 gap-8">
+              {nextEvents.map((event, index) => (
+                <Card 
+                  key={event.id} 
+                  className="hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border-2 animate-fade-in-up"
+                  style={{ animationDelay: `${index * 100}ms` }}
+                >
                   <CardHeader>
-                    <div className="flex justify-between items-start mb-2">
-                      <Badge variant="secondary">
-                        {new Date(event.eventDate).toLocaleDateString("pt-BR")}
+                    <div className="flex justify-between items-start mb-3">
+                      <Badge variant="secondary" className="text-sm px-3 py-1">
+                        {new Date(event.eventDate).toLocaleDateString("pt-BR", { 
+                          day: '2-digit', 
+                          month: 'long',
+                          year: 'numeric'
+                        })}
                       </Badge>
-                      <Calendar className="h-5 w-5 text-primary" />
+                      <div className="bg-green-100 rounded-full p-2">
+                        <Calendar className="h-5 w-5 text-green-600" />
+                      </div>
                     </div>
-                    <CardTitle className="text-lg">{event.title}</CardTitle>
+                    <CardTitle className="text-xl leading-tight">{event.title}</CardTitle>
                   </CardHeader>
                   {event.description && (
                     <CardContent>
-                      <p className="text-sm text-gray-600 line-clamp-2">{event.description}</p>
+                      <p className="text-gray-600 line-clamp-3 mb-3">{event.description}</p>
                       {event.location && (
-                        <p className="text-xs text-gray-500 mt-2">📍 {event.location}</p>
+                        <p className="text-sm text-gray-500 flex items-center gap-1">
+                          <span>📍</span> {event.location}
+                        </p>
                       )}
                     </CardContent>
                   )}
@@ -135,113 +158,105 @@ export default function Home() {
       )}
 
       {/* Como Participar */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-20 bg-white">
         <div className="container">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-4">Como Participar</h2>
-          <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
-            Conheça as formas de acompanhar e participar das ações do Conselho Gestor
-          </p>
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-gray-900 mb-3">Como Participar</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Conheça as formas de acompanhar e participar das ações do Conselho Gestor
+            </p>
+          </div>
 
-          <div className="grid md:grid-cols-4 gap-6">
-            <Card className="hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <Newspaper className="h-12 w-12 text-primary mb-4" />
-                <CardTitle>Notícias e Ações</CardTitle>
-                <CardDescription>
-                  Acompanhe todas as ações e iniciativas do Conselho Gestor
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Link href="/noticias">
-                  <Button variant="ghost" className="w-full">
-                    Acessar
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            <Card className="hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <Scale className="h-12 w-12 text-primary mb-4" />
-                <CardTitle>Legislação</CardTitle>
-                <CardDescription>
-                  Conheça as leis, normas e direitos dos moradores
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Link href="/legislacao">
-                  <Button variant="ghost" className="w-full">
-                    Acessar
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            <Card className="hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <ImageIcon className="h-12 w-12 text-primary mb-4" />
-                <CardTitle>Galeria de Mídia</CardTitle>
-                <CardDescription>
-                  Veja fotos e vídeos dos eventos e melhorias do bairro
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Link href="/galeria">
-                  <Button variant="ghost" className="w-full">
-                    Acessar
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            <Card className="hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <Users className="h-12 w-12 text-primary mb-4" />
-                <CardTitle>Cadastro de Moradores</CardTitle>
-                <CardDescription>
-                  Cadastre-se para receber informações e participar das decisões
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Link href="/cadastro">
-                  <Button variant="ghost" className="w-full">
-                    Acessar
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: Newspaper,
+                title: "Notícias e Ações",
+                description: "Acompanhe todas as ações e iniciativas do Conselho Gestor",
+                href: "/noticias",
+                color: "blue"
+              },
+              {
+                icon: Scale,
+                title: "Legislação",
+                description: "Conheça as leis, normas e direitos dos moradores",
+                href: "/legislacao",
+                color: "purple"
+              },
+              {
+                icon: ImageIcon,
+                title: "Galeria de Mídia",
+                description: "Veja fotos e vídeos dos eventos e melhorias do bairro",
+                href: "/galeria",
+                color: "pink"
+              },
+              {
+                icon: Users,
+                title: "Cadastro de Moradores",
+                description: "Cadastre-se para receber informações e participar das decisões",
+                href: "/cadastro",
+                color: "green"
+              }
+            ].map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <Card 
+                  key={item.title} 
+                  className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 animate-fade-in-up"
+                  style={{ animationDelay: `${index * 100}ms` }}
+                >
+                  <CardHeader className="text-center">
+                    <div className={`inline-flex items-center justify-center w-16 h-16 bg-${item.color}-100 rounded-2xl mb-4 mx-auto group-hover:scale-110 transition-transform`}>
+                      <Icon className={`h-8 w-8 text-${item.color}-600`} />
+                    </div>
+                    <CardTitle className="text-xl mb-2">{item.title}</CardTitle>
+                    <CardDescription className="text-base">
+                      {item.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Link href={item.href}>
+                      <Button variant="ghost" className="w-full group-hover:bg-primary group-hover:text-white transition-colors">
+                        Acessar
+                        <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                      </Button>
+                    </Link>
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Galeria em Destaque */}
       {recentPhotos.length > 0 && (
-        <section className="py-16 bg-white">
+        <section className="py-20 bg-gradient-to-b from-gray-50 to-white animate-fade-in">
           <div className="container">
-            <div className="flex items-center justify-between mb-8">
-              <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-2">Galeria em Destaque</h2>
-                <p className="text-gray-600">Confira as fotos recentes do bairro</p>
+            <div className="flex flex-col md:flex-row items-center justify-between mb-12">
+              <div className="text-center md:text-left mb-6 md:mb-0">
+                <h2 className="text-4xl font-bold text-gray-900 mb-3">Galeria em Destaque</h2>
+                <p className="text-xl text-gray-600">Confira as fotos recentes do bairro</p>
               </div>
               <Link href="/galeria">
-                <Button variant="outline">
-                  Ver Todas
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                <Button size="lg" variant="outline" className="shadow-sm hover:shadow-md">
+                  Ver Todas as Fotos
+                  <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </Link>
             </div>
             
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              {recentPhotos.map((photo: any) => (
-                <div key={photo.id} className="aspect-square overflow-hidden rounded-lg bg-gray-100">
+              {recentPhotos.map((photo: any, index) => (
+                <div 
+                  key={photo.id} 
+                  className="aspect-square overflow-hidden rounded-xl bg-gray-100 shadow-md hover:shadow-xl transition-all duration-300 animate-fade-in-up"
+                  style={{ animationDelay: `${index * 50}ms` }}
+                >
                   <img
                     src={photo.url}
                     alt={photo.title || "Foto do bairro"}
-                    className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                    className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
                   />
                 </div>
               ))}
@@ -252,47 +267,55 @@ export default function Home() {
 
       {/* Legislação Recente */}
       {latestLegislation.length > 0 && (
-        <section className="py-16 bg-gray-50">
+        <section className="py-20 bg-white animate-fade-in">
           <div className="container">
-            <div className="flex items-center justify-between mb-8">
-              <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-2">Legislação Recente</h2>
-                <p className="text-gray-600">Atualizações e publicações importantes</p>
+            <div className="flex flex-col md:flex-row items-center justify-between mb-12">
+              <div className="text-center md:text-left mb-6 md:mb-0">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-purple-100 rounded-2xl mb-4">
+                  <Scale className="h-8 w-8 text-purple-600" />
+                </div>
+                <h2 className="text-4xl font-bold text-gray-900 mb-3">Legislação Recente</h2>
+                <p className="text-xl text-gray-600">Atualizações e publicações importantes</p>
               </div>
               <Link href="/legislacao">
-                <Button variant="outline">
-                  Ver Todas
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                <Button size="lg" variant="outline" className="shadow-sm hover:shadow-md">
+                  Ver Toda Legislação
+                  <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </Link>
             </div>
             
-            <div className="grid md:grid-cols-3 gap-6">
-              {latestLegislation.map((law) => (
-                <Card key={law.id} className="hover:shadow-lg transition-shadow">
+            <div className="grid md:grid-cols-3 gap-8">
+              {latestLegislation.map((law, index) => (
+                <Card 
+                  key={law.id} 
+                  className="hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border-2 animate-fade-in-up"
+                  style={{ animationDelay: `${index * 100}ms` }}
+                >
                   <CardHeader>
-                    <Badge variant="outline" className="w-fit mb-2">
-                      {law.category === 'lei_municipal' && 'Lei Municipal'}
-                      {law.category === 'diario_oficial' && 'Diário Oficial'}
-                      {law.category === 'ldo' && 'LDO'}
-                      {law.category === 'loa' && 'LOA'}
+                    <Badge variant="outline" className="w-fit mb-3 text-sm px-3 py-1">
+                      {law.category === 'lei_municipal' && '📜 Lei Municipal'}
+                      {law.category === 'diario_oficial' && '📰 Diário Oficial'}
+                      {law.category === 'ldo' && '💰 LDO'}
+                      {law.category === 'loa' && '💰 LOA'}
                     </Badge>
-                    <CardTitle className="text-lg">{law.title}</CardTitle>
+                    <CardTitle className="text-xl leading-tight mb-2">{law.title}</CardTitle>
                     {law.referenceNumber && (
-                      <p className="text-sm text-gray-500">{law.referenceNumber}</p>
+                      <p className="text-sm text-gray-500 font-medium">{law.referenceNumber}</p>
                     )}
                   </CardHeader>
                   {law.description && (
                     <CardContent>
-                      <p className="text-sm text-gray-600 line-clamp-2">{law.description}</p>
+                      <p className="text-gray-600 line-clamp-3 mb-4">{law.description}</p>
                       {law.documentUrl && (
                         <a 
                           href={law.documentUrl} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-sm text-primary hover:underline mt-2 inline-block"
+                          className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium transition-colors"
                         >
-                          Ler na íntegra →
+                          Ler na íntegra
+                          <ExternalLink className="h-4 w-4" />
                         </a>
                       )}
                     </CardContent>
@@ -305,18 +328,26 @@ export default function Home() {
       )}
 
       {/* Call to Action */}
-      <section className="py-16 bg-primary text-white">
-        <div className="container text-center">
-          <Trophy className="h-16 w-16 mx-auto mb-6 opacity-90" />
-          <h2 className="text-3xl font-bold mb-4">Faça Parte da Nossa Comunidade</h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+      <section className="relative py-20 bg-gradient-to-br from-green-600 via-green-700 to-green-800 text-white overflow-hidden">
+        {/* Padrão decorativo de fundo */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-1/2 left-1/4 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+          <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+        </div>
+        
+        <div className="container text-center relative z-10">
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-white/20 backdrop-blur-sm rounded-3xl mb-6 animate-bounce-slow">
+            <Trophy className="h-10 w-10 text-white" />
+          </div>
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">Faça Parte da Nossa Comunidade</h2>
+          <p className="text-xl md:text-2xl mb-10 max-w-3xl mx-auto text-green-50 leading-relaxed">
             Cadastre-se para receber atualizações sobre as ações do Conselho e participar das decisões
             que impactam nosso bairro.
           </p>
           <Link href="/cadastro">
-            <Button size="lg" variant="secondary">
+            <Button size="lg" variant="secondary" className="text-lg px-10 py-7 shadow-2xl hover:shadow-3xl hover:scale-105 transition-all">
               Cadastrar Agora
-              <ArrowRight className="ml-2 h-4 w-4" />
+              <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </Link>
         </div>
