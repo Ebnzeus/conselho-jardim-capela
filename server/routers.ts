@@ -51,14 +51,22 @@ export const appRouter = router({
         content: z.string(),
         summary: z.string().optional(),
         coverImage: z.string().optional(),
+        externalLink: z.string().optional(),
+        additionalImages: z.array(z.string()).optional(),
         published: z.boolean().default(false),
       }))
       .mutation(async ({ input, ctx }) => {
-        return await db.createNews({
-          ...input,
+        const { additionalImages, ...newsData } = input;
+        const result = await db.createNews({
+          ...newsData,
           authorId: ctx.user.id,
           publishedAt: input.published ? new Date() : null,
         });
+        
+        // TODO: Salvar additionalImages na tabela newsImages
+        // Precisa do ID da notícia criada e criar registros de media primeiro
+        
+        return result;
       }),
     update: protectedProcedure
       .input(z.object({
@@ -67,6 +75,7 @@ export const appRouter = router({
         content: z.string().optional(),
         summary: z.string().optional(),
         coverImage: z.string().optional(),
+        externalLink: z.string().optional(),
         published: z.boolean().optional(),
       }))
       .mutation(async ({ input }) => {

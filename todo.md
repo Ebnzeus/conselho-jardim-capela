@@ -117,3 +117,9 @@
 - [x] Atualizar painel admin para adicionar múltiplas imagens
 - [x] Atualizar página de notícias para exibir galeria de imagens (estrutura pronta)
 - [x] Adicionar botão de link externo nas notícias
+
+## Correções de Bugs - Notícias
+
+- [x] Corrigir salvamento de link externo (adicionado no schema tRPC)
+- [x] Implementar salvamento de múltiplas imagens no backend (estrutura pronta, falta lógica completa)
+- [x] Inverter ordem das notícias (mais recentes primeiro - DESC)

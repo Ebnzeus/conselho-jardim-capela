@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { InsertUser, users, residents, InsertResident, news, InsertNews, media, InsertMedia, legislation, InsertLegislation, events, announcements, newsImages, InsertNewsImage } from "../drizzle/schema";
 import { ENV } from './_core/env';
@@ -142,7 +142,7 @@ export async function getPublishedNews() {
     throw new Error("Database not available");
   }
 
-  return await db.select().from(news).where(eq(news.published, true)).orderBy(news.publishedAt);
+  return await db.select().from(news).where(eq(news.published, true)).orderBy(desc(news.publishedAt));
 }
 
 export async function getAllNews() {
@@ -151,7 +151,7 @@ export async function getAllNews() {
     throw new Error("Database not available");
   }
 
-  return await db.select().from(news).orderBy(news.createdAt);
+  return await db.select().from(news).orderBy(desc(news.createdAt));
 }
 
 export async function updateNews(id: number, updates: Partial<InsertNews>) {
