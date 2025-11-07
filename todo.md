@@ -164,3 +164,11 @@
 - [ ] Adicionar seção de FAQ na página inicial
 - [x] Implementar scroll suave entre seções
 - [ ] Adicionar botão "Voltar ao topo"
+
+## Correção Upload de PDF nas Páginas Admin
+
+- [x] Identificar todas as páginas que usam ImageUpload
+- [x] Adicionar prop acceptPdf=true nas páginas de Legislação
+- [x] Verificar se outras páginas também precisam aceitar PDF (Notícias)
+- [x] Substituir ImageUpload por FileUpload na página de Notícias
+- [x] Testar upload de PDF em todas as páginas administrativas

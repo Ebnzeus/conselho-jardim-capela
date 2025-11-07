@@ -19,7 +19,7 @@ import { Link } from "wouter";
 import { useEffect, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
-import ImageUpload from "@/components/ImageUpload";
+import FileUpload from "@/components/FileUpload";
 
 export default function AdminNoticias() {
   const { user, loading, isAuthenticated } = useAuth();
@@ -195,10 +195,11 @@ export default function AdminNoticias() {
                       required
                     />
                   </div>
-                  <ImageUpload
-                    label="Imagem de Capa"
+                  <FileUpload
+                    label="Imagem de Capa ou Documento"
                     value={formData.coverImage}
                     onChange={(url) => setFormData({ ...formData, coverImage: url })}
+                    acceptPdf={true}
                   />
                   
                   <div className="space-y-2">
@@ -233,14 +234,15 @@ export default function AdminNoticias() {
                           </Button>
                         </div>
                       ))}
-                      <ImageUpload
-                        label="Adicionar Imagem"
+                      <FileUpload
+                        label="Adicionar Imagem ou Documento"
                         value=""
                         onChange={(url) => {
                           if (url) {
                             setAdditionalImages([...additionalImages, url]);
                           }
                         }}
+                        acceptPdf={true}
                       />
                     </div>
                   </div>
