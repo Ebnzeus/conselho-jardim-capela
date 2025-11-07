@@ -91,6 +91,18 @@ export const appRouter = router({
       .mutation(async ({ input }) => {
         return await db.deleteNews(input.id);
       }),
+    togglePublish: protectedProcedure
+      .input(z.object({ 
+        id: z.number(),
+        published: z.boolean()
+      }))
+      .mutation(async ({ input }) => {
+        const updates: any = { 
+          published: input.published,
+          publishedAt: input.published ? new Date() : null
+        };
+        return await db.updateNews(input.id, updates);
+      }),
   }),
 
   media: router({

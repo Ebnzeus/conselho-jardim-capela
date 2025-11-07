@@ -172,3 +172,17 @@
 - [x] Verificar se outras páginas também precisam aceitar PDF (Notícias)
 - [x] Substituir ImageUpload por FileUpload na página de Notícias
 - [x] Testar upload de PDF em todas as páginas administrativas
+
+## Bug: Notícias Não Exibidas na Página Pública
+
+- [x] Investigar por que apenas 2 notícias aparecem na página pública
+- [x] Verificar query getPublishedNews no banco de dados
+- [x] Verificar filtro de notícias publicadas (campo published)
+- [x] Garantir ordem decrescente (mais recentes primeiro)
+- [x] Identificar que notícias em "Rascunho" não aparecem (comportamento correto)
+
+## Melhoria: Botão Rápido de Publicar/Despublicar Notícias
+
+- [x] Adicionar mutação togglePublish no router de notícias
+- [x] Adicionar botão de publicar/despublicar na lista do admin
+- [x] Testar funcionalidade de publicação rápida

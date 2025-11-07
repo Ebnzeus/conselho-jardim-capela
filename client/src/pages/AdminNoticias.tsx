@@ -14,7 +14,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { getLoginUrl } from "@/const";
-import { ArrowLeft, Plus, Edit, Trash2 } from "lucide-react";
+import { ArrowLeft, Plus, Edit, Trash2, Eye, EyeOff } from "lucide-react";
 import { Link } from "wouter";
 import { useEffect, useState } from "react";
 import { trpc } from "@/lib/trpc";
@@ -73,6 +73,16 @@ export default function AdminNoticias() {
     },
   });
 
+  const togglePublish = trpc.news.togglePublish.useMutation({
+    onSuccess: (_, variables) => {
+      toast.success(variables.published ? "Notícia publicada!" : "Notícia despublicada!");
+      refetch();
+    },
+    onError: (error: any) => {
+      toast.error("Erro ao alterar status", { description: error.message });
+    },
+  });
+
   useEffect(() => {
     if (!loading && !isAuthenticated) {
       window.location.href = getLoginUrl();
@@ -119,6 +129,10 @@ export default function AdminNoticias() {
     if (confirm("Tem certeza que deseja excluir esta notícia?")) {
       deleteNews.mutate({ id });
     }
+  };
+
+  const handleTogglePublish = (id: number, currentStatus: boolean) => {
+    togglePublish.mutate({ id, published: !currentStatus });
   };
 
   if (loading) {
@@ -302,6 +316,14 @@ export default function AdminNoticias() {
                         </CardDescription>
                       </div>
                       <div className="flex gap-2">
+                        <Button
+                          variant={news.published ? "outline" : "default"}
+                          size="icon"
+                          onClick={() => handleTogglePublish(news.id, news.published)}
+                          title={news.published ? "Despublicar" : "Publicar"}
+                        >
+                          {news.published ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                        </Button>
                         <Button
                           variant="outline"
                           size="icon"

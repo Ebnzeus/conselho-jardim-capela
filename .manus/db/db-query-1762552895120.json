@@ -1,0 +1,38 @@
+{
+  "query": "SELECT id, title, published, publishedAt, createdAt FROM news ORDER BY createdAt DESC",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3s2w5XoeQHrqPjm.root --database jkrd5EddymqTmHBug2zm8G --execute SELECT id, title, published, publishedAt, createdAt FROM news ORDER BY createdAt DESC",
+  "rows": [
+    {
+      "id": "90001",
+      "title": "IMPLANTAÇÃO DE ILUMINAÇÃO PÚBLICA",
+      "published": "0",
+      "publishedAt": "NULL",
+      "createdAt": "2025-11-07 21:30:12"
+    },
+    {
+      "id": "60001",
+      "title": "Duplicação da Estrada do M\"Boi Mirim",
+      "published": "0",
+      "publishedAt": "NULL",
+      "createdAt": "2025-11-07 15:58:22"
+    },
+    {
+      "id": "30001",
+      "title": "DECRETO",
+      "published": "1",
+      "publishedAt": "2025-11-07 14:57:05",
+      "createdAt": "2025-11-07 13:52:44"
+    },
+    {
+      "id": "1",
+      "title": "Reguralização Fundiárai",
+      "published": "1",
+      "publishedAt": "2025-11-05 13:34:30",
+      "createdAt": "2025-11-05 13:20:27"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tpublished\tpublishedAt\tcreatedAt\n90001\tIMPLANTAÇÃO DE ILUMINAÇÃO PÚBLICA\t0\tNULL\t2025-11-07 21:30:12\n60001\tDuplicação da Estrada do M\"Boi Mirim\t0\tNULL\t2025-11-07 15:58:22\n30001\tDECRETO\t1\t2025-11-07 14:57:05\t2025-11-07 13:52:44\n1\tReguralização Fundiárai\t1\t2025-11-05 13:34:30\t2025-11-05 13:20:27\n",
+  "stderr": "",
+  "execution_time_ms": 50
+}
