@@ -1,7 +1,12 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
-import { Calendar, ExternalLink } from "lucide-react";
+import { Calendar, ExternalLink, FileText, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+const isPDF = (url: string) => {
+  if (!url) return false;
+  return url.toLowerCase().endsWith('.pdf') || url.toLowerCase().includes('.pdf?');
+};
 
 export default function Noticias() {
   const { data: news, isLoading } = trpc.news.listPublished.useQuery();
@@ -48,13 +53,31 @@ export default function Noticias() {
               news.map((item: any) => (
                 <Card key={item.id}>
                   {item.coverImage && (
-                    <div className="aspect-video w-full overflow-hidden rounded-t-lg">
-                      <img
-                        src={item.coverImage}
-                        alt={item.title}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
+                    isPDF(item.coverImage) ? (
+                      <div className="bg-gray-50 border-b p-6 flex items-center gap-4">
+                        <div className="bg-red-100 p-4 rounded-lg">
+                          <FileText className="h-8 w-8 text-red-600" />
+                        </div>
+                        <div className="flex-1">
+                          <p className="font-semibold text-foreground">Documento PDF Anexado</p>
+                          <p className="text-sm text-muted-foreground">Clique para visualizar ou baixar</p>
+                        </div>
+                        <Button asChild variant="default" className="gap-2">
+                          <a href={item.coverImage} target="_blank" rel="noopener noreferrer">
+                            <Download className="h-4 w-4" />
+                            Abrir PDF
+                          </a>
+                        </Button>
+                      </div>
+                    ) : (
+                      <div className="aspect-video w-full overflow-hidden rounded-t-lg">
+                        <img
+                          src={item.coverImage}
+                          alt={item.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    )
                   )}
                   <CardHeader>
                     <CardTitle>{item.title}</CardTitle>
@@ -73,7 +96,51 @@ export default function Noticias() {
                     )}
                     <p className="text-foreground whitespace-pre-wrap">{item.content}</p>
                     
-                    {/* TODO: Adicionar galeria de imagens adicionais aqui */}
+                    {/* Galeria de imagens/documentos adicionais */}
+                    {item.additionalImagesJson && (() => {
+                      try {
+                        const additionalImages = JSON.parse(item.additionalImagesJson);
+                        if (additionalImages && additionalImages.length > 0) {
+                          return (
+                            <div className="mt-6 space-y-4">
+                              <h4 className="font-semibold text-foreground">Anexos Adicionais</h4>
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {additionalImages.map((url: string, index: number) => (
+                                  isPDF(url) ? (
+                                    <div key={index} className="bg-gray-50 border rounded-lg p-4 flex items-center gap-3">
+                                      <div className="bg-red-100 p-3 rounded">
+                                        <FileText className="h-6 w-6 text-red-600" />
+                                      </div>
+                                      <div className="flex-1 min-w-0">
+                                        <p className="font-medium text-sm text-foreground truncate">Documento {index + 1}.pdf</p>
+                                        <p className="text-xs text-muted-foreground">Arquivo PDF</p>
+                                      </div>
+                                      <Button asChild size="sm" variant="outline">
+                                        <a href={url} target="_blank" rel="noopener noreferrer">
+                                          <Download className="h-4 w-4" />
+                                        </a>
+                                      </Button>
+                                    </div>
+                                  ) : (
+                                    <div key={index} className="aspect-video w-full overflow-hidden rounded-lg border">
+                                      <img
+                                        src={url}
+                                        alt={`Imagem adicional ${index + 1}`}
+                                        className="w-full h-full object-cover hover:scale-105 transition-transform cursor-pointer"
+                                        onClick={() => window.open(url, '_blank')}
+                                      />
+                                    </div>
+                                  )
+                                ))}
+                              </div>
+                            </div>
+                          );
+                        }
+                      } catch (e) {
+                        console.error('Erro ao parsear imagens adicionais:', e);
+                      }
+                      return null;
+                    })()}
                     
                     {item.externalLink && (
                       <div className="mt-6 pt-6 border-t">

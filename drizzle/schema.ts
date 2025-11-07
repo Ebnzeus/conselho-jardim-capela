@@ -54,6 +54,7 @@ export const news = mysqlTable("news", {
   summary: text("summary"),
   coverImage: text("coverImage"),
   externalLink: text("externalLink"),
+  additionalImagesJson: text("additionalImagesJson"),
   authorId: int("authorId").notNull(),
   published: boolean("published").default(false).notNull(),
   publishedAt: timestamp("publishedAt"),

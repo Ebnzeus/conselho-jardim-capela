@@ -186,3 +186,14 @@
 - [x] Adicionar mutação togglePublish no router de notícias
 - [x] Adicionar botão de publicar/despublicar na lista do admin
 - [x] Testar funcionalidade de publicação rápida
+
+## Bug: PDFs e Imagens Adicionais Não Exibidos em Notícias
+
+- [x] Verificar estrutura de dados das notícias (coverImage, additionalImages)
+- [x] Adicionar campo additionalImagesJson ao schema
+- [x] Aplicar migração do banco de dados
+- [x] Detectar quando coverImage é PDF vs imagem
+- [x] Exibir ícone de PDF com botão de download quando for PDF
+- [x] Implementar exibição de imagens adicionais na página pública
+- [x] Salvar imagens adicionais no formato JSON
+- [x] Testar visualização de PDFs e imagens adicionais

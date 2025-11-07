@@ -59,12 +59,12 @@ export const appRouter = router({
         const { additionalImages, ...newsData } = input;
         const result = await db.createNews({
           ...newsData,
+          additionalImagesJson: additionalImages && additionalImages.length > 0 
+            ? JSON.stringify(additionalImages) 
+            : null,
           authorId: ctx.user.id,
           publishedAt: input.published ? new Date() : null,
         });
-        
-        // TODO: Salvar additionalImages na tabela newsImages
-        // Precisa do ID da notícia criada e criar registros de media primeiro
         
         return result;
       }),
@@ -77,13 +77,22 @@ export const appRouter = router({
         coverImage: z.string().optional(),
         externalLink: z.string().optional(),
         published: z.boolean().optional(),
+        additionalImages: z.array(z.string()).optional(),
       }))
       .mutation(async ({ input }) => {
-        const { id, ...updates } = input;
+        const { id, additionalImages, ...updates } = input;
         const finalUpdates: any = { ...updates };
         if (updates.published) {
           finalUpdates.publishedAt = new Date();
         }
+        
+        // Atualizar imagens adicionais se fornecidas
+        if (additionalImages !== undefined) {
+          finalUpdates.additionalImagesJson = additionalImages.length > 0 
+            ? JSON.stringify(additionalImages) 
+            : null;
+        }
+        
         return await db.updateNews(id, finalUpdates);
       }),
     delete: protectedProcedure
