@@ -26,7 +26,7 @@ import { Link } from "wouter";
 import { useEffect, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
-import ImageUpload from "@/components/ImageUpload";
+import FileUpload from "@/components/FileUpload";
 
 const categoryLabels: Record<string, string> = {
   lei_municipal: "Lei Municipal",
@@ -285,10 +285,11 @@ export default function AdminLegislacao() {
                     />
                   </div>
 
-                  <ImageUpload
+                  <FileUpload
                     label="Documento PDF (Upload)"
                     value={formData.documentUrl}
-                    onChange={(url) => setFormData({ ...formData, documentUrl: url })}
+                    onChange={(url: string) => setFormData({ ...formData, documentUrl: url })}
+                    acceptPdf={true}
                   />
 
                   <div className="space-y-2">

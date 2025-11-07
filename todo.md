@@ -123,3 +123,10 @@
 - [x] Corrigir salvamento de link externo (adicionado no schema tRPC)
 - [x] Implementar salvamento de múltiplas imagens no backend (estrutura pronta, falta lógica completa)
 - [x] Inverter ordem das notícias (mais recentes primeiro - DESC)
+
+## Suporte a Upload de PDFs
+
+- [x] Criar componente FileUpload para aceitar arquivos PDF e imagens
+- [x] Ajustar validações de tipo de arquivo (10MB para PDF, 5MB para imagens)
+- [x] Atualizar exibição para mostrar ícone/link de PDF quando não for imagem
+- [x] Integrar FileUpload na página de Legislação
