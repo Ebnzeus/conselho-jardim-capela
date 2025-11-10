@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { trpc } from "@/lib/trpc";
-import { Image as ImageIcon, Calendar } from "lucide-react";
+import { Image as ImageIcon, Calendar, ExternalLink, Video } from "lucide-react";
 import { useState } from "react";
 import {
   Dialog,
@@ -11,6 +12,7 @@ import {
 
 export default function Galeria() {
   const { data: albums, isLoading } = trpc.albums.listPublished.useQuery();
+  const { data: videos, isLoading: loadingVideos } = trpc.media.list.useQuery({ type: "video" });
   const [selectedAlbum, setSelectedAlbum] = useState<any>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
 
@@ -28,17 +30,24 @@ export default function Galeria() {
     <div className="min-h-screen py-12">
       <div className="container">
         <div className="max-w-6xl mx-auto">
-          <h1 className="text-4xl font-bold text-foreground mb-4">Galeria de Fotos</h1>
+          <h1 className="text-4xl font-bold text-foreground mb-4">Galeria</h1>
           <p className="text-lg text-muted-foreground mb-12">
-            Álbuns de fotos dos eventos e melhorias do bairro
+            Fotos e vídeos dos eventos e melhorias do bairro
           </p>
 
-          {isLoading ? (
-            <div className="text-center py-12">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-              <p className="text-muted-foreground">Carregando álbuns...</p>
-            </div>
-          ) : !albums || albums.length === 0 ? (
+          <Tabs defaultValue="albums" className="w-full">
+            <TabsList className="grid w-full max-w-md grid-cols-2">
+              <TabsTrigger value="albums">Fotos por Álbum</TabsTrigger>
+              <TabsTrigger value="videos">Vídeos</TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="albums" className="mt-6">
+              {isLoading ? (
+                <div className="text-center py-12">
+                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+                  <p className="text-muted-foreground">Carregando álbuns...</p>
+                </div>
+              ) : !albums || albums.length === 0 ? (
             <Card>
               <CardHeader>
                 <CardTitle>Galeria de Fotos</CardTitle>
@@ -53,8 +62,8 @@ export default function Galeria() {
                 </p>
               </CardContent>
             </Card>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {albums.map((album: any) => (
                 <Card 
                   key={album.id} 
@@ -92,8 +101,63 @@ export default function Galeria() {
                   </CardContent>
                 </Card>
               ))}
-            </div>
-          )}
+                </div>
+              )}
+            </TabsContent>
+            
+            <TabsContent value="videos" className="mt-6">
+              {loadingVideos ? (
+                <div className="text-center py-12">
+                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+                  <p className="text-muted-foreground">Carregando vídeos...</p>
+                </div>
+              ) : !videos || videos.length === 0 ? (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Galeria de Vídeos</CardTitle>
+                    <CardDescription>
+                      Os vídeos dos eventos serão publicados aqui em breve
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">
+                      Estamos preparando a galeria de vídeos. Em breve você poderá assistir 
+                      aos vídeos dos eventos e ações do Conselho.
+                    </p>
+                  </CardContent>
+                </Card>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {videos.map((media: any) => (
+                    <Card key={media.id}>
+                      <CardContent className="p-4">
+                        <div className="flex items-start gap-3">
+                          <div className="bg-red-100 p-3 rounded-lg">
+                            <Video className="h-6 w-6 text-red-600" />
+                          </div>
+                          <div className="flex-1">
+                            <h3 className="font-semibold mb-1">{media.title || "Vídeo"}</h3>
+                            {media.description && (
+                              <p className="text-sm text-muted-foreground mb-3">{media.description}</p>
+                            )}
+                            <a
+                              href={media.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
+                            >
+                              Assistir vídeo
+                              <ExternalLink className="h-4 w-4" />
+                            </a>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              )}
+            </TabsContent>
+          </Tabs>
         </div>
       </div>
 

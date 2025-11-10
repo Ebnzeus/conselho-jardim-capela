@@ -2,7 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getLoginUrl } from "@/const";
-import { FileText, Image, Users, Plus, Settings, Calendar, AlertCircle } from "lucide-react";
+import { FileText, Image, Users, Plus, Settings, Calendar, AlertCircle, Video } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useEffect } from "react";
 
@@ -66,6 +66,13 @@ export default function Admin() {
       description: "Criar álbuns e fazer upload múltiplo de fotos",
       href: "/admin/albums",
       color: "bg-purple-500",
+    },
+    {
+      icon: Video,
+      title: "Gerenciar Vídeos",
+      description: "Adicionar vídeos do YouTube à galeria",
+      href: "/admin/videos",
+      color: "bg-red-500",
     },
     {
       icon: Users,

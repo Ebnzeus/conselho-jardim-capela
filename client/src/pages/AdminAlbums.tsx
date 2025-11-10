@@ -122,7 +122,14 @@ export default function AdminAlbums() {
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       const files = Array.from(e.target.files);
-      setSelectedFiles(prev => [...prev, ...files]);
+      // Filtrar apenas imagens e vídeos
+      const validFiles = files.filter(file => 
+        file.type.startsWith('image/') || file.type.startsWith('video/')
+      );
+      if (validFiles.length < files.length) {
+        toast.error(`${files.length - validFiles.length} arquivo(s) ignorado(s). Apenas imagens e vídeos são aceitos.`);
+      }
+      setSelectedFiles(prev => [...prev, ...validFiles]);
     }
   };
 
@@ -157,9 +164,12 @@ export default function AdminAlbums() {
           contentType: file.type,
         });
 
+        // Determinar tipo de mídia
+        const mediaType = file.type.startsWith('video/') ? 'video' : 'image';
+        
         // Criar registro de media
         await createMedia.mutateAsync({
-          type: "image",
+          type: mediaType,
           url,
           albumId: selectedAlbumId,
           title: file.name,
@@ -338,9 +348,9 @@ export default function AdminAlbums() {
       <Dialog open={uploadDialogOpen} onOpenChange={setUploadDialogOpen}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Upload Múltiplo de Fotos</DialogTitle>
+            <DialogTitle>Upload Múltiplo de Fotos e Vídeos</DialogTitle>
             <DialogDescription>
-              Selecione várias fotos de uma vez para adicionar ao álbum
+              Selecione várias fotos e vídeos de uma vez para adicionar ao álbum
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
@@ -348,7 +358,7 @@ export default function AdminAlbums() {
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/*"
+                accept="image/*,video/*"
                 multiple
                 onChange={handleFileSelect}
                 className="hidden"
@@ -360,16 +370,16 @@ export default function AdminAlbums() {
                 onClick={() => fileInputRef.current?.click()}
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Selecionar Fotos
+                Selecionar Fotos/Vídeos
               </Button>
               <p className="text-sm text-muted-foreground mt-2">
-                Você pode selecionar múltiplas fotos de uma vez
+                Você pode selecionar múltiplas fotos e vídeos de uma vez
               </p>
             </div>
 
             {selectedFiles.length > 0 && (
               <div className="space-y-2">
-                <Label>Fotos Selecionadas ({selectedFiles.length})</Label>
+                <Label>Arquivos Selecionados ({selectedFiles.length})</Label>
                 <div className="max-h-60 overflow-y-auto space-y-2">
                   {selectedFiles.map((file, index) => (
                     <div key={index} className="flex items-center gap-2 p-2 bg-muted rounded">
@@ -398,7 +408,7 @@ export default function AdminAlbums() {
                 onClick={handleUploadPhotos}
                 disabled={uploading || selectedFiles.length === 0}
               >
-                {uploading ? "Enviando..." : `Enviar ${selectedFiles.length} Foto(s)`}
+                {uploading ? "Enviando..." : `Enviar ${selectedFiles.length} Arquivo(s)`}
               </Button>
               <Button
                 type="button"

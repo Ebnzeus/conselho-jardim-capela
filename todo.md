@@ -209,3 +209,11 @@
 - [x] Implementar upload múltiplo de fotos (selecionar várias de uma vez)
 - [x] Atualizar página pública de galeria para exibir por álbuns
 - [x] Testar criação de álbuns e upload múltiplo
+
+## Feature: Suporte a Vídeos em Álbuns e Galeria
+
+- [x] Atualizar AdminAlbums para aceitar vídeos (além de fotos)
+- [x] Adicionar aba de vídeos na galeria pública
+- [x] Criar página admin de vídeos avulsos (fora de álbuns)
+- [x] Exibir vídeos em álbuns quando aplicável
+- [x] Testar upload de vídeos em álbuns e avulsos
