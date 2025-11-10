@@ -66,10 +66,28 @@ export type News = typeof news.$inferSelect;
 export type InsertNews = typeof news.$inferInsert;
 
 /**
+ * Tabela de álbuns de fotos
+ */
+export const albums = mysqlTable("albums", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  coverImageUrl: text("coverImageUrl"),
+  createdBy: int("createdBy").notNull(),
+  published: boolean("published").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Album = typeof albums.$inferSelect;
+export type InsertAlbum = typeof albums.$inferInsert;
+
+/**
  * Tabela de galeria de mídia (fotos e vídeos)
  */
 export const media = mysqlTable("media", {
   id: int("id").autoincrement().primaryKey(),
+  albumId: int("albumId"),
   title: varchar("title", { length: 255 }),
   description: text("description"),
   type: mysqlEnum("type", ["image", "video"]).notNull(),

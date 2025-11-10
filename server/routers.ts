@@ -114,6 +114,50 @@ export const appRouter = router({
       }),
   }),
 
+  albums: router({
+    listPublished: publicProcedure.query(async () => {
+      return await db.getPublishedAlbums();
+    }),
+    listAll: protectedProcedure.query(async () => {
+      return await db.getAllAlbums();
+    }),
+    create: protectedProcedure
+      .input(z.object({
+        title: z.string(),
+        description: z.string().optional(),
+        coverImageUrl: z.string().optional(),
+        published: z.boolean().default(true),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        return await db.createAlbum({
+          ...input,
+          createdBy: ctx.user.id,
+        });
+      }),
+    update: protectedProcedure
+      .input(z.object({
+        id: z.number(),
+        title: z.string().optional(),
+        description: z.string().optional(),
+        coverImageUrl: z.string().optional(),
+        published: z.boolean().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, ...updates } = input;
+        return await db.updateAlbum(id, updates);
+      }),
+    delete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return await db.deleteAlbum(input.id);
+      }),
+    getMedia: publicProcedure
+      .input(z.object({ albumId: z.number() }))
+      .query(async ({ input }) => {
+        return await db.getMediaByAlbum(input.albumId);
+      }),
+  }),
+
   media: router({
     list: publicProcedure
       .input(z.object({
@@ -129,6 +173,7 @@ export const appRouter = router({
         type: z.enum(["image", "video"]),
         url: z.string(),
         thumbnailUrl: z.string().optional(),
+        albumId: z.number().optional(),
       }))
       .mutation(async ({ input, ctx }) => {
         return await db.createMedia({

@@ -197,3 +197,15 @@
 - [x] Implementar exibição de imagens adicionais na página pública
 - [x] Salvar imagens adicionais no formato JSON
 - [x] Testar visualização de PDFs e imagens adicionais
+
+## Feature: Sistema de Galeria com Álbuns e Upload Múltiplo
+
+- [x] Criar schema de álbuns (albums) no banco de dados
+- [x] Atualizar schema de media para vincular a álbuns (albumId)
+- [x] Aplicar migração do banco de dados
+- [x] Criar routers de álbuns (CRUD completo)
+- [x] Atualizar routers de media para suportar álbuns
+- [x] Implementar página admin de álbuns
+- [x] Implementar upload múltiplo de fotos (selecionar várias de uma vez)
+- [x] Atualizar página pública de galeria para exibir por álbuns
+- [x] Testar criação de álbuns e upload múltiplo

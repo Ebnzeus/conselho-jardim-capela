@@ -62,9 +62,9 @@ export default function Admin() {
     },
     {
       icon: Image,
-      title: "Gerenciar Galeria",
-      description: "Upload e organização de fotos e vídeos",
-      href: "/admin/galeria",
+      title: "Gerenciar Álbuns de Fotos",
+      description: "Criar álbuns e fazer upload múltiplo de fotos",
+      href: "/admin/albums",
       color: "bg-purple-500",
     },
     {

@@ -43,6 +43,13 @@
       "when": 1762553748774,
       "tag": "0005_white_galactus",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1762780413894,
+      "tag": "0006_whole_scarlet_witch",
+      "breakpoints": true
     }
   ]
 }

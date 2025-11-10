@@ -1,6 +1,6 @@
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, and } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, residents, InsertResident, news, InsertNews, media, InsertMedia, legislation, InsertLegislation, events, announcements, newsImages, InsertNewsImage } from "../drizzle/schema";
+import { InsertUser, users, residents, InsertResident, news, InsertNews, media, InsertMedia, legislation, InsertLegislation, events, announcements, newsImages, InsertNewsImage, albums, InsertAlbum } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -172,6 +172,55 @@ export async function deleteNews(id: number) {
   return await db.delete(news).where(eq(news.id, id));
 }
 
+// Albums helpers
+export async function createAlbum(album: InsertAlbum) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.insert(albums).values(album);
+}
+
+export async function getAllAlbums() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.select().from(albums).orderBy(desc(albums.createdAt));
+}
+
+export async function getPublishedAlbums() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.select().from(albums).where(eq(albums.published, true)).orderBy(desc(albums.createdAt));
+}
+
+export async function updateAlbum(id: number, updates: Partial<InsertAlbum>) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.update(albums).set(updates).where(eq(albums.id, id));
+}
+
+export async function deleteAlbum(id: number) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  // Deletar todas as mídias do álbum primeiro
+  await db.delete(media).where(eq(media.albumId, id));
+  // Deletar o álbum
+  return await db.delete(albums).where(eq(albums.id, id));
+}
+
 // Media helpers
 export async function createMedia(mediaItem: InsertMedia) {
   const db = await getDb();
@@ -182,17 +231,36 @@ export async function createMedia(mediaItem: InsertMedia) {
   return await db.insert(media).values(mediaItem);
 }
 
-export async function getAllMedia(type?: "image" | "video") {
+export async function getAllMedia(type?: "image" | "video", albumId?: number) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+  
+  if (type && albumId !== undefined) {
+    return await db.select().from(media)
+      .where(and(eq(media.type, type), eq(media.albumId, albumId)))
+      .orderBy(desc(media.createdAt));
+  } else if (type) {
+    return await db.select().from(media)
+      .where(eq(media.type, type))
+      .orderBy(desc(media.createdAt));
+  } else if (albumId !== undefined) {
+    return await db.select().from(media)
+      .where(eq(media.albumId, albumId))
+      .orderBy(desc(media.createdAt));
+  }
+  
+  return await db.select().from(media).orderBy(desc(media.createdAt));
+}
+
+export async function getMediaByAlbum(albumId: number) {
   const db = await getDb();
   if (!db) {
     throw new Error("Database not available");
   }
 
-  if (type) {
-    return await db.select().from(media).where(eq(media.type, type)).orderBy(media.createdAt);
-  }
-  
-  return await db.select().from(media).orderBy(media.createdAt);
+  return await db.select().from(media).where(eq(media.albumId, albumId)).orderBy(desc(media.createdAt));
 }
 
 export async function deleteMedia(id: number) {
