@@ -1,4 +1,4 @@
-import { Facebook, MessageCircle } from "lucide-react";
+import { Facebook, MessageCircle, Youtube } from "lucide-react";
 import { APP_TITLE } from "@/const";
 
 export default function Footer() {
@@ -62,6 +62,15 @@ export default function Footer() {
                 aria-label="Grupo WhatsApp"
               >
                 <MessageCircle className="h-5 w-5" />
+              </a>
+              <a
+                href="https://youtube.com/@conselhogestorjardimcapela"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-gray-800 p-3 rounded-full hover:bg-red-600 transition-colors"
+                aria-label="Canal YouTube"
+              >
+                <Youtube className="h-5 w-5" />
               </a>
             </div>
             <p className="text-gray-400 text-sm mt-4">

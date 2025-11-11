@@ -227,3 +227,9 @@
 - [x] Atualizar AdminVideos para marcar vídeos como Shorts
 - [x] Criar seção de Shorts em Destaque na Home
 - [x] Testar todos os links e integrações
+
+## Correção: Adicionar Link do YouTube no Rodapé e Contatos
+
+- [x] Adicionar ícone do YouTube no rodapé
+- [x] Adicionar ícone do YouTube na página Contatos
+- [x] Testar todos os links de redes sociais

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Mail, MapPin, Phone, Facebook, MessageCircle } from "lucide-react";
+import { Mail, MapPin, Phone, Facebook, MessageCircle, Youtube } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -82,6 +82,11 @@ export default function Contato() {
                     <Button variant="outline" size="icon" asChild>
                       <a href="https://chat.whatsapp.com/I2WXXQ3VXZyHKFNMnzsOLP" target="_blank" rel="noopener noreferrer">
                         <MessageCircle className="h-5 w-5" />
+                      </a>
+                    </Button>
+                    <Button variant="outline" size="icon" asChild>
+                      <a href="https://youtube.com/@conselhogestorjardimcapela" target="_blank" rel="noopener noreferrer">
+                        <Youtube className="h-5 w-5" />
                       </a>
                     </Button>
                   </div>
