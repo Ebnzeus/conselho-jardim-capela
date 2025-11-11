@@ -125,10 +125,10 @@ export default function Noticias() {
                                   ) : (
                                     <div key={index} className="aspect-video w-full overflow-hidden rounded-lg border">
                                       <img
-                                        src={url}
+                                        src={getProxiedImageUrl(url)}
                                         alt={`Imagem adicional ${index + 1}`}
                                         className="w-full h-full object-cover hover:scale-105 transition-transform cursor-pointer"
-                                        onClick={() => window.open(url, '_blank')}
+                                        onClick={() => window.open(getProxiedImageUrl(url), '_blank')}
                                       />
                                     </div>
                                   )

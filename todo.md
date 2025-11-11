@@ -240,3 +240,9 @@
 - [x] Criar função helper para gerar URLs de proxy
 - [x] Atualizar componentes frontend para usar URLs de proxy
 - [x] Testar carregamento de imagens via proxy
+
+## Correção: Imagens Abertas em Nova Aba Ainda Mostram Aviso
+
+- [x] Atualizar diálogo de álbum para abrir URL do proxy ao invés de URL original
+- [x] Verificar outros locais que abrem imagens em nova aba (Notícias)
+- [x] Testar abertura de imagens em nova aba

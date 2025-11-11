@@ -222,7 +222,7 @@ export default function Galeria() {
                   <div 
                     key={photo.id} 
                     className="aspect-square bg-gray-200 rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity"
-                    onClick={() => window.open(photo.url, '_blank')}
+                    onClick={() => window.open(getProxiedImageUrl(photo.url), '_blank')}
                   >
                     <img
                       src={getProxiedImageUrl(photo.url)}
