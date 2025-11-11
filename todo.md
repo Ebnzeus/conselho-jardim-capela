@@ -233,3 +233,10 @@
 - [x] Adicionar ícone do YouTube no rodapé
 - [x] Adicionar ícone do YouTube na página Contatos
 - [x] Testar todos os links de redes sociais
+
+## Implementação: Proxy de Imagens para Evitar Aviso de Segurança
+
+- [x] Criar endpoint de proxy no servidor (/api/proxy/image)
+- [x] Criar função helper para gerar URLs de proxy
+- [x] Atualizar componentes frontend para usar URLs de proxy
+- [x] Testar carregamento de imagens via proxy

@@ -2,6 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { trpc } from "@/lib/trpc";
 import { Calendar, ExternalLink, FileText, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { getProxiedImageUrl } from "@/lib/imageProxy";
 
 const isPDF = (url: string) => {
   if (!url) return false;
@@ -72,7 +73,7 @@ export default function Noticias() {
                     ) : (
                       <div className="aspect-video w-full overflow-hidden rounded-t-lg">
                         <img
-                          src={item.coverImage}
+                          src={getProxiedImageUrl(item.coverImage)}
                           alt={item.title}
                           className="w-full h-full object-cover"
                         />

@@ -16,6 +16,7 @@ import {
   ExternalLink,
   Youtube
 } from "lucide-react";
+import { getProxiedImageUrl } from "@/lib/imageProxy";
 
 export default function Home() {
   // Buscar dados
@@ -259,7 +260,7 @@ export default function Home() {
                   style={{ animationDelay: `${index * 50}ms` }}
                 >
                   <img
-                    src={photo.url}
+                    src={getProxiedImageUrl(photo.url)}
                     alt={photo.title || "Foto do bairro"}
                     className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
                   />

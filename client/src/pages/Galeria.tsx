@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { getProxiedImageUrl } from "@/lib/imageProxy";
 
 export default function Galeria() {
   const { data: albums, isLoading } = trpc.albums.listPublished.useQuery();
@@ -74,7 +75,7 @@ export default function Galeria() {
                   {album.coverImageUrl ? (
                     <div className="aspect-video bg-gray-200">
                       <img
-                        src={album.coverImageUrl}
+                        src={getProxiedImageUrl(album.coverImageUrl)}
                         alt={album.title}
                         className="w-full h-full object-cover"
                       />
@@ -224,7 +225,7 @@ export default function Galeria() {
                     onClick={() => window.open(photo.url, '_blank')}
                   >
                     <img
-                      src={photo.url}
+                      src={getProxiedImageUrl(photo.url)}
                       alt={photo.title || "Foto"}
                       className="w-full h-full object-cover"
                     />

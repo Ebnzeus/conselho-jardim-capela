@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { getProxiedImageUrl } from "@/lib/imageProxy";
 
 interface NewsItem {
   id: number;
@@ -48,7 +49,7 @@ export function NewsCarousel({ news }: NewsCarouselProps) {
         <div className="relative h-96 bg-gradient-to-r from-primary/10 to-primary/5">
           {currentNews.coverImage && (
             <img
-              src={currentNews.coverImage}
+              src={getProxiedImageUrl(currentNews.coverImage)}
               alt={currentNews.title}
               className="absolute inset-0 w-full h-full object-cover"
             />
