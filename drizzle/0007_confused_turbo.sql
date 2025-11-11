@@ -1,0 +1,1 @@
+ALTER TABLE `media` ADD `isShort` boolean DEFAULT false NOT NULL;

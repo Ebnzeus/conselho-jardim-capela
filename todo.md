@@ -217,3 +217,13 @@
 - [x] Criar página admin de vídeos avulsos (fora de álbuns)
 - [x] Exibir vídeos em álbuns quando aplicável
 - [x] Testar upload de vídeos em álbuns e avulsos
+
+## Feature: Divulgação do Canal do YouTube
+
+- [x] Adicionar link do canal na página Sobre
+- [x] Adicionar seção "Acompanhe nossas redes" na Home com link para o canal
+- [x] Adicionar banner "Inscreva-se no nosso canal" na aba de vídeos da Galeria
+- [x] Adicionar campo "isShort" na tabela de media
+- [x] Atualizar AdminVideos para marcar vídeos como Shorts
+- [x] Criar seção de Shorts em Destaque na Home
+- [x] Testar todos os links e integrações

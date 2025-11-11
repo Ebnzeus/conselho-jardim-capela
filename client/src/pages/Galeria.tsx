@@ -1,7 +1,8 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
 import { trpc } from "@/lib/trpc";
-import { Image as ImageIcon, Calendar, ExternalLink, Video } from "lucide-react";
+import { Image as ImageIcon, Calendar, ExternalLink, Video, Youtube } from "lucide-react";
 import { useState } from "react";
 import {
   Dialog,
@@ -106,6 +107,40 @@ export default function Galeria() {
             </TabsContent>
             
             <TabsContent value="videos" className="mt-6">
+              {/* Banner do Canal */}
+              <Card className="mb-6 bg-gradient-to-r from-red-600 to-red-700 text-white border-none">
+                <CardContent className="p-6">
+                  <div className="flex flex-col md:flex-row items-center gap-4">
+                    <div className="flex-shrink-0">
+                      <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center">
+                        <Youtube className="h-8 w-8 text-white" />
+                      </div>
+                    </div>
+                    <div className="flex-1 text-center md:text-left">
+                      <h3 className="text-xl font-bold mb-2">Inscreva-se no Nosso Canal!</h3>
+                      <p className="text-red-100">
+                        Acompanhe todas as reuniões, ações e conquistas do Conselho Gestor
+                      </p>
+                    </div>
+                    <Button 
+                      asChild 
+                      size="lg"
+                      className="bg-white text-red-600 hover:bg-red-50 flex-shrink-0"
+                    >
+                      <a 
+                        href="https://youtube.com/@conselhogestorjardimcapela" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2"
+                      >
+                        <Youtube className="h-5 w-5" />
+                        Inscrever-se
+                      </a>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+              
               {loadingVideos ? (
                 <div className="text-center py-12">
                   <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>

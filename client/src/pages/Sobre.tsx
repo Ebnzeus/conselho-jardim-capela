@@ -1,5 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Target, Users, Heart } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Target, Users, Heart, Youtube } from "lucide-react";
 
 export default function Sobre() {
   const values = [
@@ -51,7 +52,7 @@ export default function Sobre() {
             </Card>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             {values.map((value) => {
               const Icon = value.icon;
               return (
@@ -67,6 +68,35 @@ export default function Sobre() {
               );
             })}
           </div>
+
+          {/* Seção de Redes Sociais */}
+          <Card className="bg-gradient-to-br from-red-50 to-red-100 border-red-200">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Youtube className="h-6 w-6 text-red-600" />
+                Acompanhe Nosso Canal no YouTube
+              </CardTitle>
+              <CardDescription>
+                Fique por dentro de todas as ações, reuniões e conquistas do Conselho Gestor
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button 
+                asChild 
+                className="bg-red-600 hover:bg-red-700 text-white"
+              >
+                <a 
+                  href="https://youtube.com/@conselhogestorjardimcapela" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2"
+                >
+                  <Youtube className="h-5 w-5" />
+                  Inscreva-se no Canal
+                </a>
+              </Button>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>

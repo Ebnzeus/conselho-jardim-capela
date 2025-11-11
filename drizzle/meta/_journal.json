@@ -50,6 +50,13 @@
       "when": 1762780413894,
       "tag": "0006_whole_scarlet_witch",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1762863982716,
+      "tag": "0007_confused_turbo",
+      "breakpoints": true
     }
   ]
 }

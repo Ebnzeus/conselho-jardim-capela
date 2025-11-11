@@ -13,7 +13,8 @@ import {
   AlertCircle,
   Trophy,
   ArrowRight,
-  ExternalLink
+  ExternalLink,
+  Youtube
 } from "lucide-react";
 
 export default function Home() {
@@ -23,9 +24,13 @@ export default function Home() {
   const { data: announcements } = trpc.announcements.listActive.useQuery();
   const { data: recentLegislation } = trpc.legislation.listPublished.useQuery();
   const { data: allMedia } = trpc.media.list.useQuery({ type: 'image' });
+  const { data: allVideos } = trpc.media.list.useQuery({ type: 'video' });
 
   // Filtrar notícias em destaque (últimas 3)
   const highlightedNews = featuredNews?.slice(0, 3) || [];
+  
+  // Filtrar Shorts (últimos 4)
+  const featuredShorts = allVideos?.filter(v => v.isShort).slice(0, 4) || [];
   
   // Próximos 3 eventos
   const nextEvents = upcomingEvents?.slice(0, 3) || [];
@@ -326,6 +331,101 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {/* Seção de Shorts em Destaque */}
+      {featuredShorts.length > 0 && (
+        <section className="py-16 bg-gray-50">
+          <div className="container">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+                  Shorts em Destaque
+                </h2>
+                <p className="text-gray-600">
+                  Confira os últimos Shorts do nosso canal
+                </p>
+              </div>
+              <Button asChild variant="outline">
+                <a 
+                  href="https://youtube.com/@conselhogestorjardimcapela/shorts" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2"
+                >
+                  Ver Todos
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </Button>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {featuredShorts.map((short: any) => (
+                <a
+                  key={short.id}
+                  href={short.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative aspect-[9/16] bg-gray-900 rounded-2xl overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg hover:shadow-2xl"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10" />
+                  <div className="absolute top-4 right-4 z-20">
+                    <div className="bg-red-600 text-white px-3 py-1 rounded-full text-xs font-bold">
+                      SHORT
+                    </div>
+                  </div>
+                  <div className="absolute bottom-0 left-0 right-0 p-4 z-20">
+                    <h3 className="text-white font-bold text-sm line-clamp-2 mb-2">
+                      {short.title}
+                    </h3>
+                    <div className="flex items-center gap-2 text-white/80 text-xs">
+                      <Youtube className="h-4 w-4" />
+                      <span>Assistir no YouTube</span>
+                    </div>
+                  </div>
+                  <div className="absolute inset-0 flex items-center justify-center z-10">
+                    <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <div className="w-0 h-0 border-t-8 border-t-transparent border-l-12 border-l-white border-b-8 border-b-transparent ml-1" />
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Seção de Redes Sociais */}
+      <section className="py-16 bg-gradient-to-br from-red-50 to-red-100">
+        <div className="container">
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-red-600 rounded-2xl mb-6">
+              <Youtube className="h-8 w-8 text-white" />
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Acompanhe Nosso Canal no YouTube
+            </h2>
+            <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+              Vídeos das reuniões, ações do Conselho e conquistas da comunidade.
+              Inscreva-se para não perder nenhuma atualização!
+            </p>
+            <Button 
+              asChild 
+              size="lg"
+              className="bg-red-600 hover:bg-red-700 text-white text-lg px-8 py-6 shadow-lg hover:shadow-xl transition-all"
+            >
+              <a 
+                href="https://youtube.com/@conselhogestorjardimcapela" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center gap-2"
+              >
+                <Youtube className="h-6 w-6" />
+                Inscreva-se no Canal
+                <ArrowRight className="h-5 w-5" />
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
 
       {/* Call to Action */}
       <section className="relative py-20 bg-gradient-to-br from-green-600 via-green-700 to-green-800 text-white overflow-hidden">

@@ -27,6 +27,7 @@ export default function AdminVideos() {
     title: "",
     description: "",
     url: "",
+    isShort: false,
   });
 
   const { data: videosList, refetch } = trpc.media.list.useQuery({ type: "video" }, {
@@ -66,6 +67,7 @@ export default function AdminVideos() {
       title: "",
       description: "",
       url: "",
+      isShort: false,
     });
     setEditingVideo(null);
   };
@@ -160,6 +162,18 @@ export default function AdminVideos() {
                       onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                       rows={3}
                     />
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <input
+                      type="checkbox"
+                      id="isShort"
+                      checked={formData.isShort}
+                      onChange={(e) => setFormData({ ...formData, isShort: e.target.checked })}
+                      className="h-4 w-4 rounded border-gray-300"
+                    />
+                    <Label htmlFor="isShort" className="cursor-pointer">
+                      Este é um Short (vídeo vertical curto)
+                    </Label>
                   </div>
                   <div className="flex gap-2 pt-4">
                     <Button type="submit" disabled={createVideo.isPending}>

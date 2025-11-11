@@ -93,6 +93,7 @@ export const media = mysqlTable("media", {
   type: mysqlEnum("type", ["image", "video"]).notNull(),
   url: text("url").notNull(),
   thumbnailUrl: text("thumbnailUrl"),
+  isShort: boolean("isShort").default(false).notNull(),
   uploadedBy: int("uploadedBy").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
