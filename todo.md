@@ -257,3 +257,17 @@
 - [x] Adicionar seção de links úteis em destaque na Home
 - [x] Adicionar link no menu de navegação
 - [x] Testar cadastro e exibição de links
+
+## Bug: Galeria de Fotos na Home Não Carrega Imagens
+
+- [x] Investigar por que imagens não carregam na seção "Galeria em Destaque"
+- [x] Verificar se proxy de imagens está sendo aplicado corretamente
+- [x] Testar carregamento de imagens na Home
+- [x] Resolvido - Imagens carregando perfeitamente via proxy
+
+## Bug: Links Úteis Não Aparecem na Home
+
+- [x] Verificar query de links úteis em destaque
+- [x] Verificar se há links cadastrados como "featured"
+- [x] Testar exibição de links úteis na Home
+- [x] Resolvido - Seção "Serviços Úteis" exibindo corretamente

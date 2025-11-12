@@ -1,0 +1,40 @@
+{
+  "query": "SELECT id, title, url, type FROM media WHERE type = 'image' LIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3s2w5XoeQHrqPjm.root --database jkrd5EddymqTmHBug2zm8G --execute SELECT id, title, url, type FROM media WHERE type = 'image' LIMIT 5;",
+  "rows": [
+    {
+      "id": "90001",
+      "title": "IMG-20251102-WA0081.jpg",
+      "url": "https://forge.manus.ai/v1/storage/download/FJSkXaJjMUrJBe4p3cRH8g/uploads/1/1762781471879-mqrdmr.jpg",
+      "type": "image"
+    },
+    {
+      "id": "90002",
+      "title": "IMG-20251102-WA0082.jpg",
+      "url": "https://forge.manus.ai/v1/storage/download/a8M3J9syNvmqXQNrpYZE5L/uploads/1/1762781473038-8l201c.jpg",
+      "type": "image"
+    },
+    {
+      "id": "90003",
+      "title": "IMG-20251102-WA0083.jpg",
+      "url": "https://forge.manus.ai/v1/storage/download/KUZAEWsqokKLcNueqbXpWk/uploads/1/1762781473713-k2e2iw.jpg",
+      "type": "image"
+    },
+    {
+      "id": "90004",
+      "title": "IMG-20251102-WA0084.jpg",
+      "url": "https://forge.manus.ai/v1/storage/download/ew6au5nvka7CLXzZX5A2At/uploads/1/1762781474434-2tq8m.jpg",
+      "type": "image"
+    },
+    {
+      "id": "90005",
+      "title": "IMG-20251102-WA0085.jpg",
+      "url": "https://forge.manus.ai/v1/storage/download/6mD4WvXs69rb4k8CskECnB/uploads/1/1762781475165-ketxah.jpg",
+      "type": "image"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\turl\ttype\n90001\tIMG-20251102-WA0081.jpg\thttps://forge.manus.ai/v1/storage/download/FJSkXaJjMUrJBe4p3cRH8g/uploads/1/1762781471879-mqrdmr.jpg\timage\n90002\tIMG-20251102-WA0082.jpg\thttps://forge.manus.ai/v1/storage/download/a8M3J9syNvmqXQNrpYZE5L/uploads/1/1762781473038-8l201c.jpg\timage\n90003\tIMG-20251102-WA0083.jpg\thttps://forge.manus.ai/v1/storage/download/KUZAEWsqokKLcNueqbXpWk/uploads/1/1762781473713-k2e2iw.jpg\timage\n90004\tIMG-20251102-WA0084.jpg\thttps://forge.manus.ai/v1/storage/download/ew6au5nvka7CLXzZX5A2At/uploads/1/1762781474434-2tq8m.jpg\timage\n90005\tIMG-20251102-WA0085.jpg\thttps://forge.manus.ai/v1/storage/download/6mD4WvXs69rb4k8CskECnB/uploads/1/1762781475165-ketxah.jpg\timage\n",
+  "stderr": "",
+  "execution_time_ms": 60
+}
