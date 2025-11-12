@@ -17,6 +17,7 @@ import {
   Youtube
 } from "lucide-react";
 import { getProxiedImageUrl } from "@/lib/imageProxy";
+import { getYouTubeEmbedUrl } from "@/lib/youtubeUtils";
 
 export default function Home() {
   // Buscar dados
@@ -33,6 +34,12 @@ export default function Home() {
   
   // Filtrar Shorts (últimos 4)
   const featuredShorts = allVideos?.filter(v => v.isShort).slice(0, 4) || [];
+  
+  // Vídeos regulares (não-Shorts) para player em destaque
+  const regularVideos = allVideos?.filter(v => !v.isShort) || [];
+  const randomVideo = regularVideos.length > 0 
+    ? regularVideos[Math.floor(Math.random() * regularVideos.length)] 
+    : null;
   
   // Próximos 3 eventos
   const nextEvents = upcomingEvents?.slice(0, 3) || [];
@@ -329,6 +336,52 @@ export default function Home() {
                   )}
                 </Card>
               ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Seção de Vídeo em Destaque */}
+      {randomVideo && getYouTubeEmbedUrl(randomVideo.url) && (
+        <section className="py-16 bg-white">
+          <div className="container">
+            <div className="max-w-4xl mx-auto">
+              <div className="text-center mb-8">
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+                  Vídeo em Destaque
+                </h2>
+                <p className="text-gray-600 text-lg">
+                  Confira nosso conteúdo no YouTube
+                </p>
+              </div>
+              <div className="relative aspect-video rounded-2xl overflow-hidden shadow-2xl bg-gray-900">
+                <iframe
+                  src={getYouTubeEmbedUrl(randomVideo.url) || ''}
+                  title={randomVideo.title || 'Vídeo do YouTube'}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="absolute inset-0 w-full h-full"
+                />
+              </div>
+              <div className="mt-6 text-center">
+                <h3 className="text-xl font-bold text-gray-900 mb-2">
+                  {randomVideo.title}
+                </h3>
+                {randomVideo.description && (
+                  <p className="text-gray-600 mb-4">
+                    {randomVideo.description}
+                  </p>
+                )}
+                <Button asChild variant="default" className="bg-green-600 hover:bg-green-700">
+                  <a 
+                    href="/galeria" 
+                    className="flex items-center gap-2"
+                  >
+                    Ver Mais Vídeos
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                </Button>
+              </div>
             </div>
           </div>
         </section>

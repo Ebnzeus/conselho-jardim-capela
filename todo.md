@@ -271,3 +271,11 @@
 - [x] Verificar se há links cadastrados como "featured"
 - [x] Testar exibição de links úteis na Home
 - [x] Resolvido - Seção "Serviços Úteis" exibindo corretamente
+
+## Feature: Player de Vídeo Embutido do YouTube na Home
+
+- [x] Criar função helper para extrair ID do vídeo do YouTube da URL
+- [x] Adicionar seção de vídeo em destaque na Home
+- [x] Implementar seleção aleatória de vídeo dos cadastrados
+- [x] Adicionar player responsivo do YouTube (iframe)
+- [x] Testar exibição de vídeos aleatórios
