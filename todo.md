@@ -296,3 +296,9 @@
 - [x] Verificar componente de exibição de avisos na Home
 - [x] Testar criação e exibição de avisos
 - [x] Corrigir bugs identificados
+
+## Melhorias: Sistema de Avisos
+
+- [x] Adicionar exibição de data de expiração dos avisos na Home
+- [x] Implementar notificação automática para owner quando aviso for criado
+- [x] Testar envio de notificações

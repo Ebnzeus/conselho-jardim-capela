@@ -6,6 +6,7 @@ import { z } from "zod";
 import * as db from "./db";
 import { storagePut } from "./storage";
 import { scrapeDiarioOficial } from "./legislation-scraper";
+import { notifyOwner } from "./_core/notification";
 
 export const appRouter = router({
   system: systemRouter,
@@ -308,11 +309,30 @@ export const appRouter = router({
         expiresAt: z.string().optional(),
       }))
       .mutation(async ({ input, ctx }) => {
-        return await db.createAnnouncement({
+        const result = await db.createAnnouncement({
           ...input,
           expiresAt: input.expiresAt ? new Date(input.expiresAt) : null,
           createdBy: ctx.user.id,
         });
+        
+        // Notificar owner sobre novo aviso
+        const typeLabels = {
+          info: "Informa\u00e7\u00e3o",
+          warning: "Aten\u00e7\u00e3o",
+          urgent: "Urgente"
+        };
+        
+        try {
+          await notifyOwner({
+            title: `Novo Aviso Cadastrado: ${input.title}`,
+            content: `Tipo: ${typeLabels[input.type]}\n\nT\u00edtulo: ${input.title}\n\nConte\u00fado: ${input.content}${input.expiresAt ? `\n\nExpira em: ${new Date(input.expiresAt).toLocaleString("pt-BR")}` : ""}\n\nCadastrado por: ${ctx.user.name || ctx.user.email || "Gestor"}`
+          });
+        } catch (error) {
+          console.error("Erro ao enviar notifica\u00e7\u00e3o:", error);
+          // N\u00e3o falhar a cria\u00e7\u00e3o do aviso se a notifica\u00e7\u00e3o falhar
+        }
+        
+        return result;
       }),
     update: protectedProcedure
       .input(z.object({

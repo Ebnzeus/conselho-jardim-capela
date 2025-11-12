@@ -109,8 +109,17 @@ export default function Home() {
                 <div className="space-y-3">
                   {activeAnnouncements.map((announcement) => (
                     <div key={announcement.id} className="bg-white/60 rounded-lg p-3 border border-yellow-200">
-                      <strong className="text-yellow-900">{announcement.title}:</strong>{" "}
-                      <span className="text-yellow-800">{announcement.content}</span>
+                      <div className="flex justify-between items-start gap-2">
+                        <div className="flex-1">
+                          <strong className="text-yellow-900">{announcement.title}:</strong>{" "}
+                          <span className="text-yellow-800">{announcement.content}</span>
+                        </div>
+                        {announcement.expiresAt && (
+                          <span className="text-xs text-yellow-700 whitespace-nowrap">
+                            Expira: {new Date(announcement.expiresAt).toLocaleDateString("pt-BR")}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>
