@@ -279,3 +279,12 @@
 - [x] Implementar seleção aleatória de vídeo dos cadastrados
 - [x] Adicionar player responsivo do YouTube (iframe)
 - [x] Testar exibição de vídeos aleatórios
+
+## Feature: Logo Oficial do Conselho Gestor Jardim Capela
+
+- [x] Gerar logo profissional com IA representando o Conselho e o bairro
+- [x] Salvar logo em alta resolução no projeto
+- [x] Atualizar constante APP_LOGO no código para usar o novo logo
+- [x] Integrar logo no header do site
+- [x] Orientar usuário sobre atualização do favicon via Dashboard
+- [x] Testar exibição do logo em diferentes tamanhos e dispositivos
