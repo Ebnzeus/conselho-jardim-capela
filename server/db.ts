@@ -1,6 +1,6 @@
 import { eq, desc, and } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, residents, InsertResident, news, InsertNews, media, InsertMedia, legislation, InsertLegislation, events, announcements, newsImages, InsertNewsImage, albums, InsertAlbum } from "../drizzle/schema";
+import { InsertUser, users, usefulLinks, InsertUsefulLink, residents, InsertResident, news, InsertNews, media, InsertMedia, legislation, InsertLegislation, events, announcements, newsImages, InsertNewsImage, albums, InsertAlbum } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -397,4 +397,71 @@ export async function deleteAllNewsImages(newsId: number) {
   }
 
   return await db.delete(newsImages).where(eq(newsImages.newsId, newsId));
+}
+
+// ==================== USEFUL LINKS ====================
+
+export async function createUsefulLink(link: InsertUsefulLink) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  const result = await db.insert(usefulLinks).values(link);
+  return result;
+}
+
+export async function getAllUsefulLinks() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.select().from(usefulLinks).orderBy(desc(usefulLinks.createdAt));
+}
+
+export async function getFeaturedUsefulLinks() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.select().from(usefulLinks).where(eq(usefulLinks.featured, 1)).orderBy(desc(usefulLinks.createdAt));
+}
+
+export async function getUsefulLinksByCategory(category: "coleta_lixo" | "saude" | "educacao" | "transporte" | "documentos" | "outros") {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.select().from(usefulLinks).where(eq(usefulLinks.category, category)).orderBy(desc(usefulLinks.createdAt));
+}
+
+export async function getUsefulLinkById(id: number) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  const result = await db.select().from(usefulLinks).where(eq(usefulLinks.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function updateUsefulLink(id: number, link: Partial<InsertUsefulLink>) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.update(usefulLinks).set(link).where(eq(usefulLinks.id, id));
+}
+
+export async function deleteUsefulLink(id: number) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.delete(usefulLinks).where(eq(usefulLinks.id, id));
 }

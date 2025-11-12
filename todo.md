@@ -246,3 +246,14 @@
 - [x] Atualizar diálogo de álbum para abrir URL do proxy ao invés de URL original
 - [x] Verificar outros locais que abrem imagens em nova aba (Notícias)
 - [x] Testar abertura de imagens em nova aba
+
+## Feat## Feature: Sistema de Links Úteis para Serviços da Prefeitura
+
+- [x] Criar schema de links úteis (usefulLinks) no banco de dados
+- [x] Aplicar migração do banco de dados
+- [x] Criar routers de links úteis (CRUD completo)
+- [x] Implementar página admin de links úteis
+- [x] Criar página pública de links úteis com filtro por categoria
+- [x] Adicionar seção de links úteis em destaque na Home
+- [x] Adicionar link no menu de navegação
+- [x] Testar cadastro e exibição de links

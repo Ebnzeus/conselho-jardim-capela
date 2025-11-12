@@ -26,6 +26,31 @@ export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
 /**
+ * Links úteis para serviços da Prefeitura e outros recursos importantes
+ */
+export const usefulLinks = mysqlTable("usefulLinks", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  url: varchar("url", { length: 500 }).notNull(),
+  category: mysqlEnum("category", [
+    "coleta_lixo",
+    "saude",
+    "educacao",
+    "transporte",
+    "documentos",
+    "outros"
+  ]).notNull(),
+  icon: varchar("icon", { length: 50 }), // Nome do ícone lucide-react
+  featured: int("featured", { unsigned: true }).default(0).notNull(), // 1 = destaque, 0 = normal
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type UsefulLink = typeof usefulLinks.$inferSelect;
+export type InsertUsefulLink = typeof usefulLinks.$inferInsert;
+
+/**
  * Tabela de cadastro de moradores
  */
 export const residents = mysqlTable("residents", {

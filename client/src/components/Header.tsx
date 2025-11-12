@@ -14,6 +14,7 @@ export default function Header() {
     { name: "Notícias", href: "/noticias" },
     { name: "Legislação", href: "/legislacao" },
     { name: "Galeria", href: "/galeria" },
+    { name: "Links Úteis", href: "/links-uteis" },
     { name: "Cadastro", href: "/cadastro" },
     { name: "Sobre", href: "/sobre" },
     { name: "Contato", href: "/contato" },

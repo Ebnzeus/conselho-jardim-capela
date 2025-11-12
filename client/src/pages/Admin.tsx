@@ -2,7 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getLoginUrl } from "@/const";
-import { FileText, Image, Users, Plus, Settings, Calendar, AlertCircle, Video } from "lucide-react";
+import { FileText, Image, Users, Plus, Settings, Calendar, AlertCircle, Video, ExternalLink } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useEffect } from "react";
 
@@ -73,6 +73,13 @@ export default function Admin() {
       description: "Adicionar vídeos do YouTube à galeria",
       href: "/admin/videos",
       color: "bg-red-500",
+    },
+    {
+      icon: ExternalLink,
+      title: "Links Úteis",
+      description: "Serviços da Prefeitura e recursos para moradores",
+      href: "/admin/links-uteis",
+      color: "bg-cyan-500",
     },
     {
       icon: Users,

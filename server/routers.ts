@@ -301,6 +301,51 @@ export const appRouter = router({
       return await db.getAllAnnouncements();
     }),
   }),
+
+  usefulLinks: router({
+    listAll: publicProcedure.query(async () => {
+      return await db.getAllUsefulLinks();
+    }),
+    listFeatured: publicProcedure.query(async () => {
+      return await db.getFeaturedUsefulLinks();
+    }),
+    listByCategory: publicProcedure
+      .input(z.object({ category: z.enum(["coleta_lixo", "saude", "educacao", "transporte", "documentos", "outros"]) }))
+      .query(async ({ input }) => {
+        return await db.getUsefulLinksByCategory(input.category);
+      }),
+    create: protectedProcedure
+      .input(z.object({
+        title: z.string(),
+        description: z.string().optional(),
+        url: z.string(),
+        category: z.enum(["coleta_lixo", "saude", "educacao", "transporte", "documentos", "outros"]),
+        icon: z.string().optional(),
+        featured: z.number().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        return await db.createUsefulLink(input);
+      }),
+    update: protectedProcedure
+      .input(z.object({
+        id: z.number(),
+        title: z.string().optional(),
+        description: z.string().optional(),
+        url: z.string().optional(),
+        category: z.enum(["coleta_lixo", "saude", "educacao", "transporte", "documentos", "outros"]).optional(),
+        icon: z.string().optional(),
+        featured: z.number().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, ...updates } = input;
+        return await db.updateUsefulLink(id, updates);
+      }),
+    delete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return await db.deleteUsefulLink(input.id);
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

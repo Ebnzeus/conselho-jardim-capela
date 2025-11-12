@@ -26,6 +26,7 @@ export default function Home() {
   const { data: recentLegislation } = trpc.legislation.listPublished.useQuery();
   const { data: allMedia } = trpc.media.list.useQuery({ type: 'image' });
   const { data: allVideos } = trpc.media.list.useQuery({ type: 'video' });
+  const { data: featuredLinks } = trpc.usefulLinks.listFeatured.useQuery();
 
   // Filtrar notícias em destaque (últimas 3)
   const highlightedNews = featuredNews?.slice(0, 3) || [];
@@ -394,8 +395,57 @@ export default function Home() {
         </section>
       )}
 
+      {/* Seção de Links Úteis em Destaque */}
+      {featuredLinks && featuredLinks.length > 0 && (
+        <section className="py-16 bg-gradient-to-br from-cyan-50 to-blue-50">
+          <div className="container">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                Serviços Úteis
+              </h2>
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                Acesse rapidamente serviços da Prefeitura e recursos importantes
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+              {featuredLinks.slice(0, 3).map((link: any) => (
+                <Card key={link.id} className="hover:shadow-lg transition-all duration-300">
+                  <CardHeader>
+                    <CardTitle className="text-lg">{link.title}</CardTitle>
+                    {link.description && (
+                      <CardDescription>{link.description}</CardDescription>
+                    )}
+                  </CardHeader>
+                  <CardContent>
+                    <Button asChild variant="default" className="w-full">
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2"
+                      >
+                        Acessar Serviço
+                        <ExternalLink className="h-4 w-4" />
+                      </a>
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            <div className="text-center">
+              <Button asChild variant="outline" size="lg">
+                <a href="/links-uteis" className="flex items-center gap-2">
+                  Ver Todos os Links Úteis
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </Button>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Seção de Redes Sociais */}
-      <section className="py-16 bg-gradient-to-br from-red-50 to-red-100">
+      <section className="py-16 bg-white">
         <div className="container">
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-red-600 rounded-2xl mb-6">
