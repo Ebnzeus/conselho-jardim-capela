@@ -362,6 +362,41 @@ export async function getAllAnnouncements() {
   return await db.select().from(announcements).orderBy(announcements.createdAt);
 }
 
+export async function createAnnouncement(data: { title: string; content: string; type: "info" | "warning" | "urgent"; expiresAt: Date | null; createdBy: number }) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  const result = await db.insert(announcements).values({
+    title: data.title,
+    content: data.content,
+    type: data.type,
+    expiresAt: data.expiresAt,
+    createdBy: data.createdBy,
+    published: true,
+  });
+  return result;
+}
+
+export async function updateAnnouncement(id: number, data: Partial<{ title: string; content: string; type: "info" | "warning" | "urgent"; expiresAt: Date | null }>) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.update(announcements).set(data).where(eq(announcements.id, id));
+}
+
+export async function deleteAnnouncement(id: number) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.delete(announcements).where(eq(announcements.id, id));
+}
+
 // NewsImages helpers
 export async function addNewsImage(newsImage: InsertNewsImage) {
   const db = await getDb();

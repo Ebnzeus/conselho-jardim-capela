@@ -288,3 +288,11 @@
 - [x] Integrar logo no header do site
 - [x] Orientar usuário sobre atualização do favicon via Dashboard
 - [x] Testar exibição do logo em diferentes tamanhos e dispositivos
+
+## Bug: Avisos Não Aparecem no Admin nem na Home
+
+- [x] Investigar por que avisos cadastrados não aparecem na listagem do admin
+- [x] Verificar query de avisos no banco de dados
+- [x] Verificar componente de exibição de avisos na Home
+- [x] Testar criação e exibição de avisos
+- [x] Corrigir bugs identificados

@@ -24,6 +24,9 @@ export default function AdminAvisos() {
   });
 
   const { data: announcements, refetch } = trpc.announcements.listAll.useQuery();
+  const createMutation = trpc.announcements.create.useMutation();
+  const updateMutation = trpc.announcements.update.useMutation();
+  const deleteMutation = trpc.announcements.delete.useMutation();
 
   if (loading) {
     return <div className="container py-8">Carregando...</div>;
@@ -39,12 +42,33 @@ export default function AdminAvisos() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: Implementar criação/edição de avisos
-    toast.success(editingId ? "Aviso atualizado!" : "Aviso criado!");
-    setShowForm(false);
-    setFormData({ title: "", content: "", type: "info", expiresAt: "" });
-    setEditingId(null);
-    refetch();
+    try {
+      if (editingId) {
+        await updateMutation.mutateAsync({
+          id: editingId,
+          title: formData.title,
+          content: formData.content,
+          type: formData.type,
+          expiresAt: formData.expiresAt || null,
+        });
+        toast.success("Aviso atualizado!");
+      } else {
+        await createMutation.mutateAsync({
+          title: formData.title,
+          content: formData.content,
+          type: formData.type,
+          expiresAt: formData.expiresAt,
+        });
+        toast.success("Aviso criado!");
+      }
+      setShowForm(false);
+      setFormData({ title: "", content: "", type: "info", expiresAt: "" });
+      setEditingId(null);
+      refetch();
+    } catch (error) {
+      toast.error("Erro ao salvar aviso");
+      console.error(error);
+    }
   };
 
   const handleEdit = (announcement: any) => {
@@ -60,9 +84,14 @@ export default function AdminAvisos() {
 
   const handleDelete = async (id: number) => {
     if (!confirm("Tem certeza que deseja excluir este aviso?")) return;
-    // TODO: Implementar exclusão
-    toast.success("Aviso excluído!");
-    refetch();
+    try {
+      await deleteMutation.mutateAsync({ id });
+      toast.success("Aviso excluído!");
+      refetch();
+    } catch (error) {
+      toast.error("Erro ao excluir aviso");
+      console.error(error);
+    }
   };
 
   const getTypeColor = (type: string) => {

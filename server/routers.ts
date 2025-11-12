@@ -300,6 +300,41 @@ export const appRouter = router({
     listAll: protectedProcedure.query(async () => {
       return await db.getAllAnnouncements();
     }),
+    create: protectedProcedure
+      .input(z.object({
+        title: z.string(),
+        content: z.string(),
+        type: z.enum(["info", "warning", "urgent"]),
+        expiresAt: z.string().optional(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        return await db.createAnnouncement({
+          ...input,
+          expiresAt: input.expiresAt ? new Date(input.expiresAt) : null,
+          createdBy: ctx.user.id,
+        });
+      }),
+    update: protectedProcedure
+      .input(z.object({
+        id: z.number(),
+        title: z.string().optional(),
+        content: z.string().optional(),
+        type: z.enum(["info", "warning", "urgent"]).optional(),
+        expiresAt: z.string().optional().nullable(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, expiresAt, ...updates } = input;
+        const finalUpdates: any = { ...updates };
+        if (expiresAt !== undefined) {
+          finalUpdates.expiresAt = expiresAt ? new Date(expiresAt) : null;
+        }
+        return await db.updateAnnouncement(id, finalUpdates);
+      }),
+    delete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return await db.deleteAnnouncement(input.id);
+      }),
   }),
 
   usefulLinks: router({
