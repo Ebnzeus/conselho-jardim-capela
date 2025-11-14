@@ -12,8 +12,9 @@ export async function imageProxyHandler(req: Request, res: Response) {
       return res.status(400).json({ error: "URL parameter is required" });
     }
 
-    // Validar que a URL é do storage do Manus
-    if (!url.includes("forge.manus.ai") && !url.includes("manus.space")) {
+    // Validar que a URL é do storage do Manus (forge.manus.ai ou files.manuscdn.com)
+    const isManusStorage = url.includes("forge.manus.ai") || url.includes("files.manuscdn.com");
+    if (!isManusStorage) {
       return res.status(403).json({ error: "Invalid URL domain" });
     }
 

@@ -302,3 +302,11 @@
 - [x] Adicionar exibição de data de expiração dos avisos na Home
 - [x] Implementar notificação automática para owner quando aviso for criado
 - [x] Testar envio de notificações
+
+## Bug: Imagens da Galeria Não Carregam
+
+- [x] Investigar por que imagens não aparecem (apenas nomes dos arquivos)
+- [x] Verificar URLs das imagens no banco de dados
+- [x] Verificar componente de exibição de imagens
+- [x] Corrigir carregamento de imagens
+- [x] Testar galeria completa
