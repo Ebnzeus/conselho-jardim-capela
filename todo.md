@@ -366,3 +366,11 @@
 - [x] Criar página pública para exibir notícias agregadas aprovadas
 - [x] Adicionar filtros na página pública (data, fonte, tema)
 - [x] Testar fluxo completo: adicionar tema → executar agregador → aprovar notícias → visualizar no site público
+
+## Integração do Sistema de Agregação no Painel Admin Principal
+
+- [x] Analisar estrutura do painel admin principal (/admin)
+- [x] Adicionar seção "Notícias Agregadas" no painel admin principal
+- [x] Manter rota /admin/noticias-agregadas (funcionalidade completa já existe)
+- [x] Sistema multi-source integrado e acessível pelo painel admin
+- [x] Testar todas as funcionalidades no painel admin unificado

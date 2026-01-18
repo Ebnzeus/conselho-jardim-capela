@@ -2,7 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getLoginUrl } from "@/const";
-import { FileText, Image, Users, Plus, Settings, Calendar, AlertCircle, Video, ExternalLink } from "lucide-react";
+import { FileText, Image, Users, Plus, Settings, Calendar, AlertCircle, Video, ExternalLink, Rss } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useEffect } from "react";
 
@@ -38,6 +38,13 @@ export default function Admin() {
       description: "Criar, editar e publicar notícias e ações do Conselho",
       href: "/admin/noticias",
       color: "bg-blue-500",
+    },
+    {
+      icon: Rss,
+      title: "Notícias Agregadas",
+      description: "Agregar notícias de múltiplas fontes e aprovar publicação",
+      href: "/admin/noticias-agregadas",
+      color: "bg-emerald-500",
     },
     {
       icon: Calendar,
