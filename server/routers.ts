@@ -428,8 +428,9 @@ export const appRouter = router({
     runAggregator: protectedProcedure
       .input(z.object({ topicId: z.number().optional() }))
       .mutation(async ({ input }) => {
-        // TODO: Implementar execução manual do agregador
-        return { success: true, message: "Agregador executado com sucesso" };
+        const { runNewsAggregator } = await import("./newsAggregator");
+        const result = await runNewsAggregator(input.topicId);
+        return result;
       }),
   }),
 

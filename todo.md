@@ -324,3 +324,24 @@
 - [x] Criar painel admin para gerenciar notícias agregadas
 - [x] Popular temas iniciais (6 temas)
 - [x] Testar interfaces de usuário
+
+## Melhorias: Visibilidade do Sistema de Notícias Agregadas
+
+- [x] Adicionar link "Notícias Agregadas" no menu de navegação (Header)
+- [x] Implementar função runNewsAggregator completa
+- [x] Adicionar busca simulada de notícias (demonstração)
+- [ ] Testar execução manual do agregador no painel admin
+- [ ] Verificar se notícias são buscadas e exibidas corretamente
+
+## Melhoria: Sistema Robusto com Múltiplas APIs e IA
+
+- [x] Implementar integração com Google News RSS
+- [x] Implementar integração com YouTube RSS
+- [x] Corrigir parsing de keywords (JSON array)
+- [x] Implementar integração com Reddit JSON API
+- [x] Criar sistema de deduplicação com IA
+- [x] Criar sistema de enriquecimento de conteúdo com IA
+- [x] Implementar busca paralela em todas as APIs simultaneamente
+- [x] Implementar sistema de fallback (se uma API falhar, outras continuam)
+- [x] Implementar cache de resultados para evitar requisições repetidas
+- [x] Testar sistema completo com múltiplas APIs (APIs públicas gratuitas têm limitações)

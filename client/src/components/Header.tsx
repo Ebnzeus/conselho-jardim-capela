@@ -12,6 +12,7 @@ export default function Header() {
   const navigation = [
     { name: "Início", href: "/" },
     { name: "Notícias", href: "/noticias" },
+    { name: "Notícias Agregadas", href: "/noticias-agregadas" },
     { name: "Legislação", href: "/legislacao" },
     { name: "Galeria", href: "/galeria" },
     { name: "Links Úteis", href: "/links-uteis" },
