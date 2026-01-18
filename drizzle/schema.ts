@@ -219,3 +219,61 @@ export const newsImages = mysqlTable("newsImages", {
 
 export type NewsImage = typeof newsImages.$inferSelect;
 export type InsertNewsImage = typeof newsImages.$inferInsert;
+
+/**
+ * Tabela de temas/categorias para monitoramento automático de notícias
+ */
+export const newsTopics = mysqlTable("newsTopics", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  keywords: text("keywords").notNull(), // JSON array de palavras-chave
+  description: text("description"),
+  active: boolean("active").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type NewsTopic = typeof newsTopics.$inferSelect;
+export type InsertNewsTopic = typeof newsTopics.$inferInsert;
+
+/**
+ * Tabela de notícias agregadas automaticamente de fontes externas
+ */
+export const aggregatedNews = mysqlTable("aggregatedNews", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 500 }).notNull(),
+  summary: text("summary"),
+  content: text("content"),
+  sourceUrl: text("sourceUrl").notNull(),
+  sourceName: varchar("sourceName", { length: 255 }).notNull(),
+  author: varchar("author", { length: 255 }),
+  imageUrl: text("imageUrl"),
+  topicId: int("topicId"),
+  relevanceScore: int("relevanceScore").default(0), // 0-100
+  publishedAt: timestamp("publishedAt"),
+  approved: boolean("approved").default(false).notNull(),
+  featured: boolean("featured").default(false).notNull(),
+  contentHash: varchar("contentHash", { length: 64 }).notNull().unique(), // Para detectar duplicatas
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type AggregatedNews = typeof aggregatedNews.$inferSelect;
+export type InsertAggregatedNews = typeof aggregatedNews.$inferInsert;
+
+/**
+ * Tabela de log de execuções do agregador de notícias
+ */
+export const newsAggregatorLog = mysqlTable("newsAggregatorLog", {
+  id: int("id").autoincrement().primaryKey(),
+  topicId: int("topicId"),
+  status: mysqlEnum("status", ["success", "error", "partial"]).notNull(),
+  newsFound: int("newsFound").default(0).notNull(),
+  newsAdded: int("newsAdded").default(0).notNull(),
+  errorMessage: text("errorMessage"),
+  executionTime: int("executionTime"), // em segundos
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type NewsAggregatorLog = typeof newsAggregatorLog.$inferSelect;
+export type InsertNewsAggregatorLog = typeof newsAggregatorLog.$inferInsert;

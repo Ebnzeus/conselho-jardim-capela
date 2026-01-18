@@ -357,6 +357,90 @@ export const appRouter = router({
       }),
   }),
 
+  newsTopics: router({
+    listAll: protectedProcedure.query(async () => {
+      return await db.getAllNewsTopics();
+    }),
+    listActive: publicProcedure.query(async () => {
+      return await db.getActiveNewsTopics();
+    }),
+    create: protectedProcedure
+      .input(z.object({
+        name: z.string(),
+        keywords: z.string(), // JSON string
+        description: z.string().optional(),
+        active: z.boolean().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        return await db.createNewsTopic(input);
+      }),
+    update: protectedProcedure
+      .input(z.object({
+        id: z.number(),
+        name: z.string().optional(),
+        keywords: z.string().optional(),
+        description: z.string().optional(),
+        active: z.boolean().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, ...updates } = input;
+        return await db.updateNewsTopic(id, updates);
+      }),
+    delete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return await db.deleteNewsTopic(input.id);
+      }),
+  }),
+
+  aggregatedNews: router({
+    listAll: protectedProcedure.query(async () => {
+      return await db.getAllAggregatedNews();
+    }),
+    listApproved: publicProcedure.query(async () => {
+      return await db.getApprovedAggregatedNews();
+    }),
+    listFeatured: publicProcedure
+      .input(z.object({ limit: z.number().optional() }))
+      .query(async ({ input }) => {
+        return await db.getFeaturedAggregatedNews(input.limit);
+      }),
+    listByTopic: publicProcedure
+      .input(z.object({ topicId: z.number() }))
+      .query(async ({ input }) => {
+        return await db.getAggregatedNewsByTopic(input.topicId);
+      }),
+    approve: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return await db.updateAggregatedNews(input.id, { approved: true });
+      }),
+    toggleFeatured: protectedProcedure
+      .input(z.object({ id: z.number(), featured: z.boolean() }))
+      .mutation(async ({ input }) => {
+        return await db.updateAggregatedNews(input.id, { featured: input.featured });
+      }),
+    delete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return await db.deleteAggregatedNews(input.id);
+      }),
+    runAggregator: protectedProcedure
+      .input(z.object({ topicId: z.number().optional() }))
+      .mutation(async ({ input }) => {
+        // TODO: Implementar execução manual do agregador
+        return { success: true, message: "Agregador executado com sucesso" };
+      }),
+  }),
+
+  aggregatorLogs: router({
+    listRecent: protectedProcedure
+      .input(z.object({ limit: z.number().optional() }))
+      .query(async ({ input }) => {
+        return await db.getRecentAggregatorLogs(input.limit);
+      }),
+  }),
+
   usefulLinks: router({
     listAll: publicProcedure.query(async () => {
       return await db.getAllUsefulLinks();

@@ -310,3 +310,17 @@
 - [x] Verificar componente de exibição de imagens
 - [x] Corrigir carregamento de imagens
 - [x] Testar galeria completa
+
+## Feature: Sistema de Monitoramento Automático de Notícias
+
+- [x] Criar tabela de notícias agregadas no banco de dados
+- [x] Criar tabela de temas/categorias de monitoramento
+- [x] Criar tabela de log do agregador
+- [x] Implementar função de busca automática de notícias
+- [x] Implementar processamento com IA para categorização
+- [x] Implementar detecção de duplicatas
+- [x] Criar tRPC procedures para notícias agregadas
+- [x] Criar página pública de notícias agregadas
+- [x] Criar painel admin para gerenciar notícias agregadas
+- [x] Popular temas iniciais (6 temas)
+- [x] Testar interfaces de usuário

@@ -25,6 +25,8 @@ import AdminAlbums from "./pages/AdminAlbums";
 import AdminVideos from "./pages/AdminVideos";
 import AdminLinksUteis from "./pages/AdminLinksUteis";
 import LinksUteis from "./pages/LinksUteis";
+import NoticiasAgregadas from "./pages/NoticiasAgregadas";
+import AdminNoticiasAgregadas from "./pages/AdminNoticiasAgregadas";
 
 function Router() {
   return (
@@ -37,6 +39,7 @@ function Router() {
           <Route path="/noticias" component={Noticias} />
           <Route path="/galeria" component={Galeria} />
           <Route path="/links-uteis" component={LinksUteis} />
+          <Route path="/noticias-agregadas" component={NoticiasAgregadas} />
           <Route path="/sobre" component={Sobre} />
           <Route path="/contato" component={Contato} />
           <Route path="/cadastro" component={Cadastro} />
@@ -51,6 +54,7 @@ function Router() {
           <Route path="/admin/albums" component={AdminAlbums} />
           <Route path="/admin/videos" component={AdminVideos} />
       <Route path="/admin/links-uteis" component={AdminLinksUteis} />
+          <Route path="/admin/noticias-agregadas" component={AdminNoticiasAgregadas} />
           <Route path={"/404"} component={NotFound} />
           <Route component={NotFound} />
         </Switch>

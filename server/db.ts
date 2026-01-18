@@ -1,6 +1,6 @@
 import { eq, desc, and } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, usefulLinks, InsertUsefulLink, residents, InsertResident, news, InsertNews, media, InsertMedia, legislation, InsertLegislation, events, announcements, newsImages, InsertNewsImage, albums, InsertAlbum } from "../drizzle/schema";
+import { InsertUser, users, usefulLinks, InsertUsefulLink, residents, InsertResident, news, InsertNews, media, InsertMedia, legislation, InsertLegislation, events, announcements, newsImages, InsertNewsImage, albums, InsertAlbum, newsTopics, InsertNewsTopic, aggregatedNews, InsertAggregatedNews, newsAggregatorLog, InsertNewsAggregatorLog } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -499,4 +499,135 @@ export async function deleteUsefulLink(id: number) {
   }
 
   return await db.delete(usefulLinks).where(eq(usefulLinks.id, id));
+}
+
+
+// ============================================================================
+// NEWS TOPICS (Temas de Monitoramento)
+// ============================================================================
+
+export async function createNewsTopic(topic: InsertNewsTopic) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(newsTopics).values(topic);
+  return result;
+}
+
+export async function getAllNewsTopics() {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(newsTopics).orderBy(desc(newsTopics.createdAt));
+}
+
+export async function getActiveNewsTopics() {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(newsTopics).where(eq(newsTopics.active, true));
+}
+
+export async function updateNewsTopic(id: number, updates: Partial<InsertNewsTopic>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(newsTopics).set(updates).where(eq(newsTopics.id, id));
+}
+
+export async function deleteNewsTopic(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.delete(newsTopics).where(eq(newsTopics.id, id));
+}
+
+// ============================================================================
+// AGGREGATED NEWS (Notícias Agregadas)
+// ============================================================================
+
+export async function createAggregatedNews(newsItem: InsertAggregatedNews) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(aggregatedNews).values(newsItem);
+  return result;
+}
+
+export async function getAggregatedNewsByHash(contentHash: string) {
+  const db = await getDb();
+  if (!db) return null;
+  
+  const result = await db.select().from(aggregatedNews).where(eq(aggregatedNews.contentHash, contentHash)).limit(1);
+  return result.length > 0 ? result[0] : null;
+}
+
+export async function getAllAggregatedNews() {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(aggregatedNews).orderBy(desc(aggregatedNews.createdAt));
+}
+
+export async function getApprovedAggregatedNews() {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(aggregatedNews)
+    .where(eq(aggregatedNews.approved, true))
+    .orderBy(desc(aggregatedNews.publishedAt));
+}
+
+export async function getFeaturedAggregatedNews(limit: number = 5) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(aggregatedNews)
+    .where(and(eq(aggregatedNews.approved, true), eq(aggregatedNews.featured, true)))
+    .orderBy(desc(aggregatedNews.publishedAt))
+    .limit(limit);
+}
+
+export async function getAggregatedNewsByTopic(topicId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(aggregatedNews)
+    .where(and(eq(aggregatedNews.topicId, topicId), eq(aggregatedNews.approved, true)))
+    .orderBy(desc(aggregatedNews.publishedAt));
+}
+
+export async function updateAggregatedNews(id: number, updates: Partial<InsertAggregatedNews>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(aggregatedNews).set(updates).where(eq(aggregatedNews.id, id));
+}
+
+export async function deleteAggregatedNews(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.delete(aggregatedNews).where(eq(aggregatedNews.id, id));
+}
+
+// ============================================================================
+// NEWS AGGREGATOR LOG
+// ============================================================================
+
+export async function createAggregatorLog(log: InsertNewsAggregatorLog) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(newsAggregatorLog).values(log);
+  return result;
+}
+
+export async function getRecentAggregatorLogs(limit: number = 20) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(newsAggregatorLog)
+    .orderBy(desc(newsAggregatorLog.createdAt))
+    .limit(limit);
 }
