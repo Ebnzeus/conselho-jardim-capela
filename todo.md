@@ -345,3 +345,13 @@
 - [x] Implementar sistema de fallback (se uma API falhar, outras continuam)
 - [x] Implementar cache de resultados para evitar requisições repetidas
 - [x] Testar sistema completo com múltiplas APIs (APIs públicas gratuitas têm limitações)
+
+## Sistema de Agregação de Notícias - Próximos Passos
+
+- [x] Integrar NewsAPI.org para melhor cobertura de notícias brasileiras
+- [ ] Integrar Bing News Search API como fonte alternativa (API descontinuada pela Microsoft)
+- [x] Implementar agendamento automático (cron job) para executar agregador a cada 6 horas
+- [x] Adicionar web scraping customizado para G1 São Paulo
+- [ ] Adicionar web scraping customizado para Folha Zona Sul
+- [x] Adicionar web scraping customizado para portal da Prefeitura de SP
+- [x] Testar sistema completo de agregação com todas as fontes

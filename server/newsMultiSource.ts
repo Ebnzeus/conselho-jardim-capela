@@ -2,6 +2,9 @@ import { SearchResult } from "./newsAggregator";
 import { searchGoogleNews } from "./newsSourcesGoogle";
 import { searchYouTubeVideos } from "./newsSourcesYouTube";
 import { searchReddit } from "./newsSourcesReddit";
+import { searchNewsAPI } from "./newsSourcesNewsAPI";
+import { scrapeG1SaoPaulo } from "./newsScraperG1";
+import { scrapePrefeituraSP } from "./newsScraperPrefeitura";
 import { deduplicateAndEnrichNews, filterByRelevance } from "./newsDeduplication";
 
 /**
@@ -14,6 +17,9 @@ interface MultiSourceResult {
     google: { success: boolean; count: number; error?: string };
     youtube: { success: boolean; count: number; error?: string };
     reddit: { success: boolean; count: number; error?: string };
+    newsapi: { success: boolean; count: number; error?: string };
+    g1: { success: boolean; count: number; error?: string };
+    prefeitura: { success: boolean; count: number; error?: string };
   };
   totalFound: number;
   totalAfterDedup: number;
@@ -50,6 +56,9 @@ export async function searchMultipleSources(
           google: { success: true, count: 0 },
           youtube: { success: true, count: 0 },
           reddit: { success: true, count: 0 },
+          newsapi: { success: true, count: 0 },
+          g1: { success: true, count: 0 },
+          prefeitura: { success: true, count: 0 },
         },
         totalFound: cached.results.length,
         totalAfterDedup: cached.results.length,
@@ -66,16 +75,25 @@ export async function searchMultipleSources(
       google: { success: false, count: 0 },
       youtube: { success: false, count: 0 },
       reddit: { success: false, count: 0 },
+      newsapi: { success: false, count: 0 },
+      g1: { success: false, count: 0 },
+      prefeitura: { success: false, count: 0 },
     },
     totalFound: 0,
     totalAfterDedup: 0,
   };
   
+  // Obter API key do NewsAPI (se configurada)
+  const newsApiKey = process.env.NEWSAPI_KEY;
+  
   // Buscar em paralelo com Promise.allSettled (não falha se uma API falhar)
-  const [googleResult, youtubeResult, redditResult] = await Promise.allSettled([
+  const [googleResult, youtubeResult, redditResult, newsapiResult, g1Result, prefeituraResult] = await Promise.allSettled([
     searchGoogleNews(keywords),
     searchYouTubeVideos(keywords),
     searchReddit(keywords),
+    searchNewsAPI(keywords, newsApiKey),
+    scrapeG1SaoPaulo(keywords),
+    scrapePrefeituraSP(keywords),
   ]);
   
   // Processar resultado do Google News
@@ -111,12 +129,45 @@ export async function searchMultipleSources(
     console.error(`[MultiSource] Reddit failed:`, redditResult.reason);
   }
   
+  // Processar resultado do NewsAPI
+  if (newsapiResult.status === "fulfilled") {
+    result.sources.newsapi.success = true;
+    result.sources.newsapi.count = newsapiResult.value.length;
+    result.results.push(...newsapiResult.value);
+    console.log(`[MultiSource] NewsAPI: ${newsapiResult.value.length} results`);
+  } else {
+    result.sources.newsapi.error = newsapiResult.reason?.message || "Unknown error";
+    console.error(`[MultiSource] NewsAPI failed:`, newsapiResult.reason);
+  }
+  
+  // Processar resultado do G1
+  if (g1Result.status === "fulfilled") {
+    result.sources.g1.success = true;
+    result.sources.g1.count = g1Result.value.length;
+    result.results.push(...g1Result.value);
+    console.log(`[MultiSource] G1: ${g1Result.value.length} results`);
+  } else {
+    result.sources.g1.error = g1Result.reason?.message || "Unknown error";
+    console.error(`[MultiSource] G1 failed:`, g1Result.reason);
+  }
+  
+  // Processar resultado da Prefeitura
+  if (prefeituraResult.status === "fulfilled") {
+    result.sources.prefeitura.success = true;
+    result.sources.prefeitura.count = prefeituraResult.value.length;
+    result.results.push(...prefeituraResult.value);
+    console.log(`[MultiSource] Prefeitura: ${prefeituraResult.value.length} results`);
+  } else {
+    result.sources.prefeitura.error = prefeituraResult.reason?.message || "Unknown error";
+    console.error(`[MultiSource] Prefeitura failed:`, prefeituraResult.reason);
+  }
+  
   result.totalFound = result.results.length;
   
   console.log(`[MultiSource] Total found: ${result.totalFound} results from ${
-    [result.sources.google.success, result.sources.youtube.success, result.sources.reddit.success]
+    [result.sources.google.success, result.sources.youtube.success, result.sources.reddit.success, result.sources.newsapi.success, result.sources.g1.success, result.sources.prefeitura.success]
       .filter(Boolean).length
-  }/3 sources`);
+  }/6 sources`);
   
   // Deduplic e enriquecer com IA
   if (result.results.length > 0) {
