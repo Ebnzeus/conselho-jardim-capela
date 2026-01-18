@@ -355,3 +355,14 @@
 - [ ] Adicionar web scraping customizado para Folha Zona Sul
 - [x] Adicionar web scraping customizado para portal da Prefeitura de SP
 - [x] Testar sistema completo de agregação com todas as fontes
+
+## Interface de Usuário - Sistema de Agregação de Notícias
+
+- [x] Criar página admin para gerenciar temas (adicionar, editar, ativar/desativar)
+- [x] Criar página admin para visualizar notícias pendentes de aprovação
+- [x] Criar página admin para aprovar/rejeitar notícias agregadas
+- [x] Criar página admin para visualizar logs de execução do agregador
+- [x] Adicionar botão "Executar Agregador" no painel admin
+- [x] Criar página pública para exibir notícias agregadas aprovadas
+- [x] Adicionar filtros na página pública (data, fonte, tema)
+- [x] Testar fluxo completo: adicionar tema → executar agregador → aprovar notícias → visualizar no site público
