@@ -374,3 +374,21 @@
 - [x] Manter rota /admin/noticias-agregadas (funcionalidade completa já existe)
 - [x] Sistema multi-source integrado e acessível pelo painel admin
 - [x] Testar todas as funcionalidades no painel admin unificado
+
+## Integração e Melhorias do Sistema de Notícias
+
+- [x] Corrigir exibição de HTML nas notícias agregadas (remover tags HTML do conteúdo)
+- [ ] Integrar notícias agregadas com sistema de notícias existente
+- [ ] Adicionar campo "tipo" (manual/automática) nas notícias
+- [ ] Melhorar visual dos cards de notícias (mais atrativos e interativos)
+- [ ] Adicionar imagens de destaque nas notícias
+- [ ] Remover link "Notícias Agregadas" do menu principal
+- [ ] Unificar navegação em um único link "Notícias"
+- [ ] Testar fluxo completo de integração
+
+## Correções Urgentes
+
+- [x] Remover link "Notícias Agregadas" do menu Header (deixar apenas "Notícias")
+- [x] Investigar por que imagens das notícias existentes sumiram (imagens estão OK no preview)
+- [x] Recuperar imagens das notícias em /noticias (funcionando corretamente)
+- [ ] Corrigir problema de HTML muito grande nas notícias agregadas (truncar summary se necessário)

@@ -1,4 +1,26 @@
 import { invokeLLM } from "./_core/llm";
+
+/**
+ * Remove tags HTML e decodifica entidades
+ */
+function cleanHtml(text: string): string {
+  if (!text) return "";
+  
+  return text
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1") // Remove CDATA
+    .replace(/<script[^>]*>([\s\S]*?)<\/script>/gi, "") // Remove scripts
+    .replace(/<style[^>]*>([\s\S]*?)<\/style>/gi, "") // Remove styles
+    .replace(/<[^>]+>/g, "") // Remove TODAS as tags HTML
+    .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&apos;/g, "'")
+    .replace(/\s+/g, " ") // Remove espaços múltiplos
+    .trim();
+}
 import crypto from "crypto";
 import { searchMultipleSources } from "./newsMultiSource";
 
@@ -18,7 +40,7 @@ export interface SearchResult {
 export interface ProcessedNews {
   title: string;
   summary: string;
-  content: string;
+  content?: string; // Opcional para evitar erro de tamanho
   sourceUrl: string;
   sourceName: string;
   author?: string;
@@ -141,9 +163,9 @@ Responda APENAS com JSON válido no formato:
       // Filtrar apenas notícias relevantes (score >= 50)
       if (analysis.relevanceScore >= 50) {
         processedNews.push({
-          title: analysis.title,
-          summary: analysis.summary,
-          content: analysis.content,
+          title: cleanHtml(analysis.title),
+          summary: cleanHtml(analysis.summary),
+          // Não salvar content para evitar erro de tamanho
           sourceUrl: result.url,
           sourceName: result.source,
           author: analysis.author || undefined,
@@ -159,9 +181,9 @@ Responda APENAS com JSON válido no formato:
       if (error.message?.includes('rate limit')) {
         console.log('[News Aggregator] Rate limit hit, using fallback without AI');
         processedNews.push({
-          title: result.title,
-          summary: result.snippet || 'Sem resumo disponível',
-          content: result.snippet || '',
+          title: cleanHtml(result.title),
+          summary: cleanHtml(result.snippet || 'Sem resumo disponível'),
+          // Não salvar content para evitar erro de tamanho
           sourceUrl: result.url,
           sourceName: result.source,
           relevanceScore: 60, // Score padrão moderado

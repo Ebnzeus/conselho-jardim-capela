@@ -1,0 +1,30 @@
+{
+  "query": "SELECT id, title, coverImage FROM news LIMIT 10;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3s2w5XoeQHrqPjm.root --database jkrd5EddymqTmHBug2zm8G --execute SELECT id, title, coverImage FROM news LIMIT 10;",
+  "rows": [
+    {
+      "id": "1",
+      "title": "Reguralização Fundiárai",
+      "coverImage": "https://forge.manus.ai/v1/storage/download/H3kyTjStLkCFiMfqGwbzJe/uploads/1/1762349666370-xanord.jpg"
+    },
+    {
+      "id": "30001",
+      "title": "DECRETO",
+      "coverImage": "https://forge.manus.ai/v1/storage/download/Ep2bsDfpwbaoxsqTHbtwVt/uploads/1/1762523680127-5y3pbh.jpg"
+    },
+    {
+      "id": "60001",
+      "title": "Duplicação da Estrada do M\"Boi Mirim",
+      "coverImage": "https://forge.manus.ai/v1/storage/download/DohmgoygowcXkb3ukU9myc/uploads/1/1762554284119-4d6fz.jpg"
+    },
+    {
+      "id": "90001",
+      "title": "IMPLANTAÇÃO DE ILUMINAÇÃO PÚBLICA",
+      "coverImage": "https://forge.manus.ai/v1/storage/download/T4GSCzzijJ5xEjbemrQT4M/uploads/1/1762552550282-98nhsp.pdf"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tcoverImage\n1\tReguralização Fundiárai\thttps://forge.manus.ai/v1/storage/download/H3kyTjStLkCFiMfqGwbzJe/uploads/1/1762349666370-xanord.jpg\n30001\tDECRETO\thttps://forge.manus.ai/v1/storage/download/Ep2bsDfpwbaoxsqTHbtwVt/uploads/1/1762523680127-5y3pbh.jpg\n60001\tDuplicação da Estrada do M\"Boi Mirim\thttps://forge.manus.ai/v1/storage/download/DohmgoygowcXkb3ukU9myc/uploads/1/1762554284119-4d6fz.jpg\n90001\tIMPLANTAÇÃO DE ILUMINAÇÃO PÚBLICA\thttps://forge.manus.ai/v1/storage/download/T4GSCzzijJ5xEjbemrQT4M/uploads/1/1762552550282-98nhsp.pdf\n",
+  "stderr": "",
+  "execution_time_ms": 49
+}

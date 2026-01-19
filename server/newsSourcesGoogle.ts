@@ -119,13 +119,20 @@ function extractTag(xml: string, tagName: string): string {
  * Remove tags HTML e decodifica entidades
  */
 function cleanHtml(text: string): string {
+  if (!text) return "";
+  
   return text
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1") // Remove CDATA
-    .replace(/<[^>]+>/g, "") // Remove tags HTML
+    .replace(/<script[^>]*>([\s\S]*?)<\/script>/gi, "") // Remove scripts
+    .replace(/<style[^>]*>([\s\S]*?)<\/style>/gi, "") // Remove styles
+    .replace(/<[^>]+>/g, "") // Remove TODAS as tags HTML
+    .replace(/&nbsp;/g, " ")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
+    .replace(/&apos;/g, "'")
+    .replace(/\s+/g, " ") // Remove espaços múltiplos
     .trim();
 }
