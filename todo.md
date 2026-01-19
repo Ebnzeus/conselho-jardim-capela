@@ -400,3 +400,19 @@
 - [ ] Adicionar filtro dropdown para filtrar por origem (opcional)
 - [x] Remover rota /noticias-agregadas do App.tsx
 - [x] Testar que notícias aprovadas aparecem corretamente em /noticias
+
+## Correções e Melhorias na Página de Notícias
+
+- [x] Corrigir exibição de HTML nas notícias agregadas (remover tags `<a>`, `<font>`, etc do summary)
+- [x] Limpar notícias existentes no banco de dados que contêm HTML
+- [ ] Adicionar filtro por tópicos/temas na parte superior da página /noticias
+- [ ] Melhorar layout dos cards de notícias (espaçamento, tipografia, hierarquia visual)
+- [ ] Testar que notícias agregadas aparecem sem HTML e com filtros funcionando
+
+## Correções Finais - Página de Notícias
+
+- [x] Remover duplicação de conteúdo (título aparecendo 2 vezes)
+- [x] Adicionar link clicável no título para acessar notícia original
+- [x] Agrupar notícias por temas com abas (estilo "Rubricas Financeiras (629)")
+- [x] Adicionar botão de edição na tabela de temas (ao lado do botão de exclusão)
+- [x] Testar todas as correções

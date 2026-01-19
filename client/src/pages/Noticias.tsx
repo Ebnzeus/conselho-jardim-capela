@@ -3,6 +3,7 @@ import { trpc } from "@/lib/trpc";
 import { Calendar, ExternalLink, FileText, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getProxiedImageUrl } from "@/lib/imageProxy";
+import { useState, useMemo } from "react";
 
 const isPDF = (url: string) => {
   if (!url) return false;
@@ -11,6 +12,32 @@ const isPDF = (url: string) => {
 
 export default function Noticias() {
   const { data: news, isLoading } = trpc.news.listUnified.useQuery();
+  const [selectedTopic, setSelectedTopic] = useState<number | null>(null);
+
+  // Group news by topic
+  const newsByTopic = useMemo(() => {
+    if (!news) return {};
+    
+    const grouped: Record<string, any[]> = {
+      'Todas': news,
+    };
+
+    news.forEach((item: any) => {
+      if (item.topicName) {
+        if (!grouped[item.topicName]) {
+          grouped[item.topicName] = [];
+        }
+        grouped[item.topicName].push(item);
+      }
+    });
+
+    return grouped;
+  }, [news]);
+
+  const topicNames = useMemo(() => Object.keys(newsByTopic), [newsByTopic]);
+  const [selectedTopicName, setSelectedTopicName] = useState('Todas');
+
+  const filteredNews = newsByTopic[selectedTopicName] || [];
 
   if (isLoading) {
     return (
@@ -30,29 +57,54 @@ export default function Noticias() {
       <div className="container">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl font-bold text-foreground mb-4">Notícias e Ações</h1>
-          <p className="text-lg text-muted-foreground mb-12">
+          <p className="text-lg text-muted-foreground mb-8">
             Acompanhe as últimas notícias e ações do Conselho Gestor Jardim Capela
           </p>
 
+          {/* Topic filters */}
+          {topicNames.length > 1 && (
+            <div className="mb-8 flex flex-wrap gap-2">
+              {topicNames.map((topicName) => {
+                const count = newsByTopic[topicName]?.length || 0;
+                const isActive = selectedTopicName === topicName;
+                
+                return (
+                  <button
+                    key={topicName}
+                    onClick={() => setSelectedTopicName(topicName)}
+                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                    }`}
+                  >
+                    {topicName}
+                    <span className={`px-2 py-0.5 rounded-full text-xs ${
+                      isActive
+                        ? 'bg-primary-foreground/20 text-primary-foreground'
+                        : 'bg-background text-foreground'
+                    }`}>
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           <div className="space-y-6">
-            {!news || news.length === 0 ? (
+            {!filteredNews || filteredNews.length === 0 ? (
               <Card>
                 <CardHeader>
-                  <CardTitle>Em breve</CardTitle>
+                  <CardTitle>Nenhuma notícia encontrada</CardTitle>
                   <CardDescription>
-                    As notícias e ações do Conselho serão publicadas aqui em breve.
+                    Não há notícias disponíveis para este filtro.
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    Estamos preparando o sistema de publicação de notícias. Em breve você poderá 
-                    acompanhar todas as ações e iniciativas do Conselho Gestor.
-                  </p>
-                </CardContent>
               </Card>
             ) : (
-              news.map((item: any) => (
-                <Card key={item.id}>
+              filteredNews.map((item: any) => (
+                <Card key={`${item.type}-${item.id}`}>
                   {item.coverImage && (
                     isPDF(item.coverImage) ? (
                       <div className="bg-gray-50 border-b p-6 flex items-center gap-4">
@@ -81,15 +133,37 @@ export default function Noticias() {
                     )
                   )}
                   <CardHeader>
-                    <div className="flex items-center justify-between mb-2">
-                      <CardTitle className="flex-1">{item.title}</CardTitle>
+                    <div className="flex items-center justify-between gap-4 mb-2">
+                      <CardTitle className="flex-1">
+                        {item.sourceUrl ? (
+                          <a 
+                            href={item.sourceUrl} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="hover:text-primary transition-colors hover:underline"
+                          >
+                            {item.title}
+                          </a>
+                        ) : item.externalLink ? (
+                          <a 
+                            href={item.externalLink} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="hover:text-primary transition-colors hover:underline"
+                          >
+                            {item.title}
+                          </a>
+                        ) : (
+                          item.title
+                        )}
+                      </CardTitle>
                       {item.type === 'aggregated' && (
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 shrink-0">
                           Automática
                         </span>
                       )}
                       {item.type === 'manual' && (
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 shrink-0">
                           Manual
                         </span>
                       )}
@@ -101,13 +175,29 @@ export default function Noticias() {
                         month: "long",
                         year: "numeric",
                       })}
+                      {item.sourceName && (
+                        <>
+                          <span className="text-muted-foreground">•</span>
+                          <span>{item.sourceName}</span>
+                        </>
+                      )}
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    {item.summary && (
-                      <p className="text-muted-foreground mb-4 font-medium">{item.summary}</p>
+                    {/* Show summary for aggregated news, content for manual news */}
+                    {item.type === 'aggregated' && item.summary && (
+                      <p className="text-foreground whitespace-pre-wrap">{item.summary}</p>
                     )}
-                    <p className="text-foreground whitespace-pre-wrap">{item.content}</p>
+                    {item.type === 'manual' && (
+                      <>
+                        {item.summary && (
+                          <p className="text-muted-foreground mb-4 font-medium">{item.summary}</p>
+                        )}
+                        {item.content && (
+                          <p className="text-foreground whitespace-pre-wrap">{item.content}</p>
+                        )}
+                      </>
+                    )}
                     
                     {/* Galeria de imagens/documentos adicionais */}
                     {item.additionalImagesJson && (() => {
@@ -155,12 +245,12 @@ export default function Noticias() {
                       return null;
                     })()}
                     
-                    {item.externalLink && (
+                    {(item.sourceUrl || item.externalLink) && (
                       <div className="mt-6 pt-6 border-t">
                         <Button asChild variant="outline" className="gap-2">
-                          <a href={item.externalLink} target="_blank" rel="noopener noreferrer">
+                          <a href={item.sourceUrl || item.externalLink} target="_blank" rel="noopener noreferrer">
                             <ExternalLink className="h-4 w-4" />
-                            Ver postagem original
+                            Ver notícia completa
                           </a>
                         </Button>
                       </div>
