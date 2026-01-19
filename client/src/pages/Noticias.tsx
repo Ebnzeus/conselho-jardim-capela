@@ -10,7 +10,7 @@ const isPDF = (url: string) => {
 };
 
 export default function Noticias() {
-  const { data: news, isLoading } = trpc.news.listPublished.useQuery();
+  const { data: news, isLoading } = trpc.news.listUnified.useQuery();
 
   if (isLoading) {
     return (
@@ -81,7 +81,19 @@ export default function Noticias() {
                     )
                   )}
                   <CardHeader>
-                    <CardTitle>{item.title}</CardTitle>
+                    <div className="flex items-center justify-between mb-2">
+                      <CardTitle className="flex-1">{item.title}</CardTitle>
+                      {item.type === 'aggregated' && (
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                          Automática
+                        </span>
+                      )}
+                      {item.type === 'manual' && (
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                          Manual
+                        </span>
+                      )}
+                    </div>
                     <CardDescription className="flex items-center gap-2">
                       <Calendar className="h-4 w-4" />
                       {new Date(item.publishedAt).toLocaleDateString("pt-BR", {

@@ -39,7 +39,7 @@ function Router() {
           <Route path="/noticias" component={Noticias} />
           <Route path="/galeria" component={Galeria} />
           <Route path="/links-uteis" component={LinksUteis} />
-          <Route path="/noticias-agregadas" component={NoticiasAgregadas} />
+
           <Route path="/sobre" component={Sobre} />
           <Route path="/contato" component={Contato} />
           <Route path="/cadastro" component={Cadastro} />

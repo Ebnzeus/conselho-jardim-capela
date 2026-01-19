@@ -392,3 +392,11 @@
 - [x] Investigar por que imagens das notícias existentes sumiram (imagens estão OK no preview)
 - [x] Recuperar imagens das notícias em /noticias (funcionando corretamente)
 - [ ] Corrigir problema de HTML muito grande nas notícias agregadas (truncar summary se necessário)
+
+## Integração Completa de Notícias Manuais e Agregadas
+
+- [x] Modificar página /noticias para buscar e exibir notícias manuais E agregadas juntas
+- [x] Adicionar campo visual para diferenciar origem (badge "Manual" ou "Automática")
+- [ ] Adicionar filtro dropdown para filtrar por origem (opcional)
+- [x] Remover rota /noticias-agregadas do App.tsx
+- [x] Testar que notícias aprovadas aparecem corretamente em /noticias

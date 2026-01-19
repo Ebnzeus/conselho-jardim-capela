@@ -43,6 +43,35 @@ export const appRouter = router({
     listPublished: publicProcedure.query(async () => {
       return await db.getPublishedNews();
     }),
+    listUnified: publicProcedure.query(async () => {
+      // Buscar notícias manuais publicadas
+      const manualNews = await db.getPublishedNews();
+      // Buscar notícias agregadas aprovadas
+      const aggregatedNews = await db.getApprovedAggregatedNews();
+      
+      // Transformar notícias agregadas para o formato unificado
+      const transformedAggregated = aggregatedNews.map((news: any) => ({
+        ...news,
+        type: 'aggregated' as const,
+        content: news.summary, // Usar summary como content
+        coverImage: news.imageUrl,
+      }));
+      
+      // Transformar notícias manuais para o formato unificado
+      const transformedManual = manualNews.map((news: any) => ({
+        ...news,
+        type: 'manual' as const,
+      }));
+      
+      // Unir e ordenar por data de publicação (mais recente primeiro)
+      const unified = [...transformedManual, ...transformedAggregated].sort((a, b) => {
+        const dateA = new Date(a.publishedAt || 0).getTime();
+        const dateB = new Date(b.publishedAt || 0).getTime();
+        return dateB - dateA;
+      });
+      
+      return unified;
+    }),
     listAll: protectedProcedure.query(async () => {
       return await db.getAllNews();
     }),
